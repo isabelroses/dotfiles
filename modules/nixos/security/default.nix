@@ -10,6 +10,7 @@
     ./pam.nix # pam configuration
     ./polkit.nix # polkit configuration
     ./run0.nix # run0 config
+    ./ssh-tpm.nix # tpm-sealed ssh host keys
     ./u2f.nix # declarative u2f mappings
     # keep-sorted end
   ];
