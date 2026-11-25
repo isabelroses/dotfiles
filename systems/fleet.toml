@@ -29,6 +29,9 @@ printing.enable = false
 emulation.enable = true
 networking.useRouterDns = true
 security.auditd.enable = true
+# register the key with pamu2fcfg into ~/.config/Yubico/u2f_keys before rebuilding
+# security.u2f.enable = true
+# security.ssh.tpmHostKeys = { enable = true, fallbackHostKeys = true }
 
 [amity]
 # ubuntu on oracle, so the flake doesn't build it. it joins the fleet over
