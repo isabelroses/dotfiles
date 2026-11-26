@@ -70,6 +70,14 @@ in
     # auto means kernel will automatically decide the pti state
     "pti=auto" # on || off
 
+    # Mitigate Spectre v4 for sandboxed processes without forcing a global
+    # mitigation that would cost more performance on every workload.
+    "spec_store_bypass_disable=seccomp"
+
+    # Panic on uncorrected machine-check exceptions instead of continuing with
+    # potentially corrupted memory.
+    "mce=0"
+
     # NOTE: do NOT add "idle=nomwait" here. It disables MWAIT, which forces the
     # kernel off intel_idle onto acpi_idle, whose coarse ACPI C-states have huge
     # exit latencies (~1ms C3 on Alder Lake). That wakeup latency causes audio
