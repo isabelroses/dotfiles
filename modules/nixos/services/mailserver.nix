@@ -15,6 +15,37 @@ let
 
   rdomain = config.networking.domain;
   cfg = config.garden.services.mailserver;
+
+  autoconfigXml = pkgs.formats.xml { };
+
+  autoconfigConfig = autoconfigXml.generate "config-v1.1.xml" {
+    clientConfig = {
+      "@version" = "1.1";
+      emailProvider = {
+        "@id" = rdomain;
+        domain = rdomain;
+        displayName = "isabelroses.com Mail";
+        displayShortName = "isabelroses";
+        incomingServer = {
+          "@type" = "imap";
+          hostname = config.mailserver.fqdn;
+          port = "993";
+          socketType = "SSL";
+          authentication = "passwordCleartext";
+          username = "%EMAILADDRESS%";
+        };
+        outgoingServer = {
+          "@type" = "smtp";
+          hostname = config.mailserver.fqdn;
+          port = "465";
+          socketType = "SSL";
+          authentication = "passwordCleartext";
+          username = "%EMAILADDRESS%";
+        };
+      };
+    };
+  };
+
 in
 {
   imports = [
@@ -248,12 +279,13 @@ in
           #   password = "";
           # };
 
-          maxAttachmentSize = 50;
+          maxAttachmentSize = config.mailserver.messageSizeLimit / 1024 / 1024;
 
           dicts = [ pkgs.aspellDicts.en ];
 
           plugins = [
             "carddav"
+            "managesieve"
             "persistent_login"
           ];
 
@@ -261,12 +293,12 @@ in
           hostName = "webmail.${rdomain}";
           extraConfig = ''
             $config['imap_host'] = array(
-              'ssl://${config.mailserver.fqdn}' => "Isabelroses's Mail Server",
+              'ssl://${config.mailserver.fqdn}' => "Isabel's Mail Server",
               'ssl://imap.gmail.com:993' => 'Google Mail',
             );
             $config['username_domain'] = array(
               '${config.mailserver.fqdn}' => '${rdomain}',
-              'mail.gmail.com' => 'gmail.com',
+              'imap.gmail.com' => 'gmail.com',
             );
             $config['x_frame_options'] = false;
             # starttls needed for authentication, so the fqdn required to match
@@ -274,48 +306,8 @@ in
             $config['smtp_host'] = "ssl://${config.mailserver.fqdn}";
             $config['smtp_user'] = "%u";
             $config['smtp_pass'] = "%p";
-          '';
-        };
-
-        postfix = {
-          dnsBlacklists = [
-            "all.s5h.net"
-            "b.barracudacentral.org"
-            "bl.spamcop.net"
-            "blacklist.woody.ch"
-          ];
-
-          dnsBlacklistOverrides = ''
-            ${rdomain} OK
-            ${config.mailserver.fqdn} OK
-            127.0.0.0/8 OK
-            10.0.0.0/8 OK
-            192.168.0.0/16 OK
-          '';
-
-          settings.main.smtp_hello_name = config.mailserver.fqdn;
-        };
-
-        phpfpm.pools.roundcube.settings = {
-          "listen.owner" = config.services.nginx.user;
-          "listen.group" = config.services.nginx.group;
-        };
-
-        rspamd.locals = {
-          # PLEASE STOP ZENDESK PLEASEEEEE
-          "zendesk.conf".text = ''
-            ZENDESK_JUNK {
-              type = "content";
-              filter = "header";
-              map = [
-                "X-Zendesk-Priority-Mail=/Verification Email/i",
-                "Message-ID=/_sprut@zendesk\\.com/i",
-                "Auto-Submitted=/auto-generated/i"
-              ];
-              symbol = "ZENDESK_JUNK";
-              score = 100.0;
-              action = "junk";
-            }
+            $config['managesieve_host'] = "ssl://${config.mailserver.fqdn}";
+            $config['managesieve_port'] = 4190;
           '';
         };
 
@@ -327,6 +319,32 @@ in
 
           "webmail.${rdomain}" = {
             locations."/".extraConfig = mkForce "";
+          };
+
+          "mta-sts.${rdomain}" = {
+            # Serve the MTA-STS policy as a static file. When the policy
+            # changes (especially mode or mx), update the id in the DNS TXT
+            # record at _mta-sts so sending MTAs refresh their cached policy.
+            root = pkgs.writeTextDir ".well-known/mta-sts.txt" ''
+              version: STSv1
+              mode: enforce
+              mx: ${config.mailserver.fqdn}
+              max_age: 86400
+            '';
+          };
+
+          # Thunderbird autoconfiguration.
+          "autoconfig.${rdomain}" = {
+            root = pkgs.linkFarm "autoconfig-mail" [
+              {
+                name = "mail/config-v1.1.xml";
+                path = autoconfigConfig;
+              }
+              {
+                name = ".well-known/autoconfig/mail/config-v1.1.xml";
+                path = autoconfigConfig;
+              }
+            ];
           };
         };
 
