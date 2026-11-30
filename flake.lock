@@ -62,11 +62,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795926043,
-        "narHash": "sha256-tkKGb3AfiW2OQRhLddAGKZucJ/Q9S8pKH9wdGpwULpU=",
+        "lastModified": 1796014553,
+        "narHash": "sha256-wz5wgEcA8Cbtyo5ddQeFkv8D1/iT8Yk5M0HeNU0KX3A=",
         "owner": "extersia-org",
         "repo": "pkgs",
-        "rev": "43c9057582a7cee138f3a61801861c93db2f7d8f",
+        "rev": "a231c893582b6047f7a36d1493182619f2297e73",
         "type": "github"
       },
       "original": {
@@ -141,11 +141,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795940262,
-        "narHash": "sha256-n1O8LDeE8W3Q5ginnxz18yRjv5xHoxrqSxsClphk25U=",
+        "lastModified": 1796017221,
+        "narHash": "sha256-koBNulo4I3Oo8PzBL3CqSAgKX5gejSmzMpJ4kCQ9XFs=",
         "owner": "isabelroses",
         "repo": "izlix",
-        "rev": "1926205849b092886010b60a6a8d4107de2e9921",
+        "rev": "1af3c8540422fd6558a8e95cc58ca363300cea8e",
         "type": "github"
       },
       "original": {
@@ -200,11 +200,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795897506,
-        "narHash": "sha256-1uN1gTtgKX8yFU7r9oRTc9s+zfah6gVDmqkAItURGeg=",
-        "rev": "9de57ddbd4f8f6001f08020a2db0187e2e499888",
+        "lastModified": 1795959198,
+        "narHash": "sha256-5EFZaov0q2rc2+iyo6SZwY8qZcJ/TjB0v9i/UniJoZI=",
+        "rev": "d9479961b0aad699cf4ab2f6b5b4d8751dabeaea",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1132187.9de57ddbd4f8/nixexprs.tar.zst?lastModified=1795897506&rev=9de57ddbd4f8f6001f08020a2db0187e2e499888"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1132592.d9479961b0aa/nixexprs.tar.zst?lastModified=1795959198&rev=d9479961b0aad699cf4ab2f6b5b4d8751dabeaea"
       },
       "original": {
         "type": "tarball",
@@ -299,11 +299,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1795350154,
-        "narHash": "sha256-ehnFBWuqh6wzu7CtBlKBZJt/qxWugEFLNSu2tNPjC3c=",
+        "lastModified": 1795957637,
+        "narHash": "sha256-2AroVpW5jNnBG9Skn4EkVDOzjWXpvCBQ1M9ViRSzabE=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "5bbd2930ff14300a9d90008003d37fe5baa4dd4d",
+        "rev": "3cb852d34b623d347406e221ea0ca22d34548495",
         "type": "github"
       },
       "original": {
