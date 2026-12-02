@@ -62,11 +62,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796129077,
-        "narHash": "sha256-Do7qysjSWEcWixCnTmKjMnveCg3bvZS5K7Y9rNkGnTY=",
+        "lastModified": 1796237745,
+        "narHash": "sha256-MxnMV+6UNXqBaWS/uHYvOVTpaQCqC06BzOtFccRo15U=",
         "owner": "extersia-org",
         "repo": "pkgs",
-        "rev": "67fd4e752bd0709ae1b3556d25c8a3991595e0c1",
+        "rev": "d2285c3dacc7ce0218aa4ccc2f7f78a15657ca2f",
         "type": "github"
       },
       "original": {
@@ -103,11 +103,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796066311,
-        "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
+        "lastModified": 1796230872,
+        "narHash": "sha256-9a7gXi6n3D0sDrTLAxe7nPuGnORAJLEUD5RdYAnQaIs=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
+        "rev": "143473a3f5ea6e53c3b3160ea2fa1bf0d57c2440",
         "type": "github"
       },
       "original": {
@@ -141,11 +141,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796132235,
-        "narHash": "sha256-WM2CJVZFq/gcWE6CrhCuDGi/yRA+tRI2n2ieDa8B78k=",
+        "lastModified": 1796240366,
+        "narHash": "sha256-aQg7n2b1G7d0sdkMRWxYQg546Xtkz/K3hGKx8Lv8PRg=",
         "owner": "isabelroses",
         "repo": "izlix",
-        "rev": "7607d16af83d82c7df453ddc5cd2f2085f9a8eff",
+        "rev": "3ae096c312cd8d2117aa30c423f1d92ec4c713a4",
         "type": "github"
       },
       "original": {
@@ -200,11 +200,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796052521,
-        "narHash": "sha256-J7qgw5V7W95KM2PSEKUlVthhtsxf3npBxMnme0nUWPw=",
-        "rev": "19160084b0cc42000496021458929aa1b5c34f81",
+        "lastModified": 1796090349,
+        "narHash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI=",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133370.19160084b0cc/nixexprs.tar.zst?lastModified=1796052521&rev=19160084b0cc42000496021458929aa1b5c34f81"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.zst?lastModified=1796090349&rev=478c8314389ef60a6286b825d8ab363ab62f73bd"
       },
       "original": {
         "type": "tarball",
