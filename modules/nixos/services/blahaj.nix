@@ -11,13 +11,7 @@ let
   cfg = config.garden.services.blahaj;
 in
 {
-  imports = [
-    (mkService "blahaj" {
-      # blahaj's module has no port option, it always listens on 3000
-      port = 3000;
-      domain = "blahaj.isabelroses.com";
-    })
-  ];
+  imports = [ (mkService "blahaj" { }) ];
 
   config = mkIf cfg.enable {
     sops.secrets.blahaj-env = mkSecret {
@@ -25,15 +19,9 @@ in
       key = "env";
     };
 
-    services = {
-      blahaj = {
-        enable = true;
-        environmentFile = config.sops.secrets.blahaj-env.path;
-      };
-
-      nginx.virtualHosts.${cfg.domain} = {
-        locations."/".proxyPass = "http://${cfg.host}:${toString cfg.port}";
-      };
+    services.blahaj = {
+      enable = true;
+      environmentFile = config.sops.secrets.blahaj-env.path;
     };
   };
 }
