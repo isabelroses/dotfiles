@@ -22,6 +22,11 @@
     group = "dev";
     url = "https://wakapi.isabelroses.com";
   }
+  {
+    name = "knot";
+    group = "dev";
+    url = "https://knot.isabelroses.com";
+  }
 
   # apps
   {
@@ -54,6 +59,19 @@
     name = "analytics";
     group = "apps";
     url = "https://analytics.isabelroses.com";
+  }
+  {
+    name = "quoteit";
+    group = "apps";
+    url = "https://evilbel.org/api/authors";
+  }
+
+  # monitoring
+  {
+    name = "grafana";
+    group = "monitoring";
+    url = "https://grafana.isabelroses.com/api/health";
+    conditions = [ "[BODY].database == ok" ];
   }
 
   # social
