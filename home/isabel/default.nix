@@ -36,7 +36,7 @@
     ./spotify.nix
     ./ssh.nix
     ./starship.nix
-    ./vicinae
+    ./vicinae.nix
     ./zoxide.nix
     # keep-sorted end
   ];
