@@ -86,9 +86,15 @@ in
     };
   };
 
-  home.file.".ssh/id_ed25519.pub".text = ''
-    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMQDiHbMSinj8twL9cTgPOfI6OMexrTZyHX27T8gnMj2
-  '';
+  home.file = {
+    ".ssh/id_ecdsa.pub".text = ''
+      ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBKlMy+f3DQIlk4RFQ9qPz4zcoj/tNyZz3Xwqw0r7INz+P5TtkUL7RuO2H1f959MKgsDvWLiPqYSC1r+C51nVHfAOlIeJsPH6tjZVVhLz7533BqyCFXkdpqv28a30lV04Qw==
+    '';
+
+    ".ssh/id_ed25519.pub".text = ''
+      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMQDiHbMSinj8twL9cTgPOfI6OMexrTZyHX27T8gnMj2
+    '';
+  };
 
   sops.secrets = {
     # keep-sorted start block=yes
