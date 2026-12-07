@@ -74,6 +74,7 @@ in
     ./mailserver.nix
     ./matrix.nix
     ./nginx.nix
+    ./nightly-deploy
     # ./nixbot.nix
     ./nixpkgs-prs-bot.nix
     ./pds
