@@ -67,7 +67,7 @@ Box {
               model: 2
               Rectangle {
                 required property int index
-                readonly property color tint: Settings.bar.workspace_colours ? Theme.colors.pops[index % Theme.colors.pops.length] : Theme.colors.accent
+                readonly property color tint: Theme.colors.accent
                 width: 16; height: 16
                 radius: Math.max(0, root.cardR - 3)
                 color: index === 0 ? Utils.withAlpha(Theme.colors.text, 0.10) : "transparent"

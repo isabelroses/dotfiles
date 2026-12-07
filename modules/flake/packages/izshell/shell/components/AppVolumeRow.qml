@@ -10,7 +10,7 @@ RowLayout {
   id: root
 
   required property Pw.PwNode node
-  property color tint: Theme.colors.pink
+  property color tint: Theme.colors.accent
   readonly property bool muted: node?.audio?.muted ?? false
 
   spacing: 10

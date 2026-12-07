@@ -30,9 +30,7 @@ BarGroup {
             readonly property bool focused: modelData.focused
             readonly property bool visibleElsewhere: modelData.active && !focused
             readonly property bool hot: root.hoveredId === modelData.id
-            readonly property color tint: Settings.bar.workspace_colours
-              ? Theme.colors.pops[(Math.max(1, modelData.id) - 1) % Theme.colors.pops.length]
-              : Theme.colors.accent
+            readonly property color tint: Theme.colors.accent
 
             visible: modelData.id > 0
             Layout.alignment: Qt.AlignCenter

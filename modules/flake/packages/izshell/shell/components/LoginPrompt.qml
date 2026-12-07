@@ -55,7 +55,7 @@ ColumnLayout {
     implicitHeight: 80
     radius: Theme.radiusRound
     color: Theme.colors.overlay
-    border.color: root.failed ? Theme.colors.red : Theme.colors.accent
+    border.color: root.failed ? Theme.colors.error : Theme.colors.accent
     border.width: 2
 
     Image {
@@ -132,7 +132,7 @@ ColumnLayout {
     Layout.alignment: Qt.AlignHCenter
     Layout.preferredHeight: 16
     text: root.message
-    color: root.failed ? Theme.colors.red : Theme.colors.textMuted
+    color: root.failed ? Theme.colors.error : Theme.colors.textMuted
     font.pixelSize: 12
   }
 }

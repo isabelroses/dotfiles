@@ -14,9 +14,9 @@ Item {
   readonly property bool sharing: Pipewire.screenShares.length > 0
   readonly property bool micLive: micApps.length > 0 && !Pipewire.sourceMuted
   readonly property bool live: micLive || sharing
-  readonly property color micTint: Pipewire.sourceMuted ? Theme.colors.textSubtle : Theme.colors.red
+  readonly property color micTint: Pipewire.sourceMuted ? Theme.colors.textSubtle : Theme.colors.error
   readonly property color tint: micApps.length > 0 ? micTint
-    : sharing ? Theme.colors.red : Theme.colors.textSubtle
+    : sharing ? Theme.colors.error : Theme.colors.textSubtle
   readonly property string statusIcon: micApps.length > 0
     ? Pipewire.sourceMuted ? "microphone-sensitivity-muted-symbolic" : "audio-input-microphone-symbolic"
     : "video-display-symbolic"
@@ -60,7 +60,7 @@ Item {
       anchors.horizontalCenter: parent.horizontalCenter
       icon: "video-display-symbolic"
       size: 14
-      color: Theme.colors.red
+      color: Theme.colors.error
     }
   }
 
@@ -83,7 +83,7 @@ Item {
     width: root.compact ? 7 : 6
     height: width
     radius: root.compact ? Theme.pill(width) : 0
-    color: root.live ? Theme.colors.red : Theme.colors.textSubtle
+    color: root.live ? Theme.colors.error : Theme.colors.textSubtle
     border.color: Theme.colors.surface
     border.width: root.compact ? 1.5 : 0
 

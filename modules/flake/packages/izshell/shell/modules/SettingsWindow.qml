@@ -422,7 +422,6 @@ LazyLoader {
             int: numberControl,
             float: numberControl,
             choice: choiceControl,
-            color: colorControl,
             list: listControl,
             items: itemsControl,
             wallpaper: wallpaperControl,
@@ -471,41 +470,6 @@ LazyLoader {
           options: row.entry.options.map(o => ({ value: o, label: o.charAt(0).toUpperCase() + o.slice(1) }))
           value: row.value
           onPicked: (v) => Settings.set(row.path, v)
-        }
-      }
-
-      Component {
-        id: colorControl
-
-        Row {
-          spacing: 6
-
-          Repeater {
-            model: row.entry.options
-
-            Clickable {
-              required property string modelData
-              onClicked: Settings.set(row.path, modelData)
-              readonly property bool selected: row.value === modelData
-              width: 24
-              height: 24
-              radius: Theme.radiusXs
-              color: Theme.colors[modelData]
-              border.width: selected ? 2 : 0
-              border.color: Theme.colors.text
-
-              Rectangle {
-                visible: parent.selected
-                anchors { fill: parent; margins: 2 }
-                color: "transparent"
-                border.width: 2
-                border.color: Theme.colors.base
-              }
-
-              ToolTip.visible: hovered
-              ToolTip.text: modelData
-            }
-          }
         }
       }
 

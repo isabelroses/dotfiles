@@ -39,12 +39,9 @@ const schema = [
     name: "appearance", title: "Appearance", icon: "applications-graphics-symbolic", group: "Desktop",
     entries: [
       { key: "theme", group: "Colour", label: "Theme", type: "choice", default: "dark", options: ["dark", "light"],
-        hint: "Light is Catppuccin Latte." },
-      { key: "accent", group: "Colour", label: "Accent colour", type: "color", default: "pink",
-        options: ["rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach", "yellow",
-                  "green", "teal", "sky", "sapphire", "blue", "lavender"] },
-      { key: "rounding", group: "Shape and motion", label: "Corner rounding", type: "int", default: 2, min: 0, max: 14,
-        hint: "0 is fully square. Bump it up for a softer look." },
+        hint: "Dark is bone on near black, light is ink on white." },
+      { key: "rounding", group: "Shape and motion", label: "Corner rounding", type: "int", default: 0, min: 0, max: 14,
+        hint: "0 is fully square, as hermit draws it." },
       { key: "animations", group: "Shape and motion", label: "Animations", type: "bool", default: true },
       { key: "animation_speed", group: "Shape and motion", label: "Animation speed", type: "float", default: 1.0, min: 0.25, max: 2.0, step: 0.05,
         hint: "Multiplier on every transition. Lower is snappier." },
@@ -64,8 +61,6 @@ const schema = [
       { key: "status", group: "Layout", label: "Status capsule", type: "items", options: statusItems,
         default: ["notifications", "volume", "mic", "network", "battery"],
         hint: "Icons in the button that opens quick settings. The mic only shows while an app records or shares the screen." },
-      { key: "workspace_colours", group: "Items", label: "Colour-coded workspaces", type: "bool", default: true,
-        hint: "Off uses the accent colour for every workspace." },
       { key: "clock_24h", group: "Items", label: "24-hour clock", type: "bool", default: false },
       { key: "tray_hidden", group: "Items", label: "Hidden tray icons", type: "list", default: ["Spotify"],
         hint: "Tray icons from these apps are never shown. Matches the icon's id or title." },
@@ -167,8 +162,7 @@ function coerce(e, raw) {
   case "bool":   return typeof raw === "boolean" ? raw : undefined;
   case "int":    return inRange(raw) && Number.isInteger(raw) ? raw : undefined;
   case "float":  return inRange(raw) ? raw : undefined;
-  case "choice":
-  case "color":  return e.options.includes(raw) ? raw : undefined;
+  case "choice": return e.options.includes(raw) ? raw : undefined;
   case "list":   return Array.isArray(raw) && raw.every(v => typeof v === "string") ? raw : undefined;
   case "items":  return Array.isArray(raw) && raw.every((v, i) => e.options.includes(v) && raw.indexOf(v) === i) ? raw : undefined;
   default:       return typeof raw === "string" ? raw : undefined;
@@ -181,8 +175,7 @@ function expected(e) {
   case "bool":   return "true or false";
   case "int":    return `a whole number from ${e.min} to ${e.max}`;
   case "float":  return `a number from ${e.min} to ${e.max}`;
-  case "choice":
-  case "color":  return `one of ${e.options.join(", ")} (lower case)`;
+  case "choice": return `one of ${e.options.join(", ")} (lower case)`;
   case "list":   return `a list of strings, e.g. ["Spotify"]`;
   case "items":  return `a list from ${e.options.join(", ")}, each once`;
   default:       return "a string in quotes";
@@ -228,14 +221,10 @@ function serialize(values) {
   );
 }
 
-// `values` with `path` set. Settings that imply another change make it here.
+// `values` with `path` set
 function applySet(values, path, value) {
   const next = Object.assign({}, values);
   next[path] = value;
-  // floating cards are meant to be soft: picking floating with near-square
-  // corners rounds them, which the rounding slider can still undo
-  if (path === "bar.style" && value === "floating" && next["appearance.rounding"] < 6)
-    next["appearance.rounding"] = 10;
   return next;
 }
 

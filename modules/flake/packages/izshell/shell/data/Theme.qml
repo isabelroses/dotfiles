@@ -13,28 +13,26 @@ Singleton {
     readonly property bool light: Settings.appearance.theme === "light"
     readonly property var p: light ? latte : dark
 
-    // catppuccin mocha text and accents over a true black base
+    // hermit, after isabelroses.com: bone on near black, hairlines, no hue.
+    // the accent is the text colour; red is kept for errors. the other hues
+    // are only for screenshot annotation pens, never for chrome
     readonly property var dark: ({
-      base: "#000000", surface: "#0b0b11", surfaceRaised: "#11111b", overlay: "#181825",
-      border: "#313244", borderStrong: "#45475a",
-      text: "#cdd6f4", textMuted: "#a6adc8", textSubtle: "#6c7086", textOnAccent: "#11111b",
-      rosewater: "#f5e0dc", flamingo: "#f2cdcd", pink: "#f5c2e7", mauve: "#cba6f7",
-      red: "#f38ba8", maroon: "#eba0ac", peach: "#fab387", yellow: "#f9e2af",
-      green: "#a6e3a1", teal: "#94e2d5", sky: "#89dceb", sapphire: "#74c7ec",
-      blue: "#89b4fa", lavender: "#b4befe",
+      base: "#0a0a0a", surface: "#111110", surfaceRaised: "#161514", overlay: "#1c1b19",
+      border: "#2c2a27", borderStrong: "#3d3a36",
+      text: "#e9e4da", textMuted: "#8a857c", textSubtle: "#5c5852", textOnAccent: "#0a0a0a",
+      alert: "#ff6b6b",
+      yellow: "#f9e2af", green: "#a6e3a1", blue: "#89b4fa", mauve: "#cba6f7",
       scrim: "#b0000000",
     })
 
-    // catppuccin latte; raised surfaces step darker, mirroring how dark steps lighter
+    // ink on white; raised surfaces step darker, mirroring how dark steps lighter
     readonly property var latte: ({
-      base: "#eff1f5", surface: "#e6e9ef", surfaceRaised: "#dce0e8", overlay: "#ccd0da",
-      border: "#bcc0cc", borderStrong: "#acb0be",
-      text: "#4c4f69", textMuted: "#5c5f77", textSubtle: "#8c8fa1", textOnAccent: "#eff1f5",
-      rosewater: "#dc8a78", flamingo: "#dd7878", pink: "#ea76cb", mauve: "#8839ef",
-      red: "#d20f39", maroon: "#e64553", peach: "#fe640b", yellow: "#df8e1d",
-      green: "#40a02b", teal: "#179299", sky: "#04a5e5", sapphire: "#209fb5",
-      blue: "#1e66f5", lavender: "#7287fd",
-      scrim: "#804c4f69",
+      base: "#ffffff", surface: "#f7f7f7", surfaceRaised: "#efefef", overlay: "#e6e6e6",
+      border: "#d6d6d6", borderStrong: "#b8b8b8",
+      text: "#000000", textMuted: "#666666", textSubtle: "#8f8f8f", textOnAccent: "#ffffff",
+      alert: "#b42318",
+      yellow: "#df8e1d", green: "#40a02b", blue: "#1e66f5", mauve: "#8839ef",
+      scrim: "#80000000",
     })
 
     property color base: p.base
@@ -49,38 +47,28 @@ Singleton {
     property color textMuted: p.textMuted
     property color textSubtle: p.textSubtle
 
-    property color rosewater: p.rosewater
-    property color flamingo: p.flamingo
-    property color pink: p.pink
-    property color mauve: p.mauve
-    property color red: p.red
-    property color maroon: p.maroon
-    property color peach: p.peach
+    // annotation pens only
+    property color red: p.alert
     property color yellow: p.yellow
     property color green: p.green
-    property color teal: p.teal
-    property color sky: p.sky
-    property color sapphire: p.sapphire
     property color blue: p.blue
-    property color lavender: p.lavender
+    property color mauve: p.mauve
 
-    property list<color> pops: [pink, sky, green, yellow, peach, blue, mauve, teal, red, lavender]
-
-    property color accent: ({ rosewater, flamingo, pink, mauve, red, maroon, peach, yellow,
-                              green, teal, sky, sapphire, blue, lavender })[Settings.appearance.accent] ?? pink
+    property color accent: text
     property color textOnAccent: p.textOnAccent
-    property color accentSoft: Utils.withAlpha(accent, 0.14)
+    property color accentSoft: Utils.withAlpha(accent, 0.08)
 
-    property color error: red
-    property color success: green
+    property color error: p.alert
+    property color success: text
 
     property color scrim: p.scrim
   }
 
   component Fonts: QtObject {
-    property string sans: "Inter"
-    property string mono: "Berkeley Mono"
-    property string serif: "Fraunces"
+    // mono for everything; serif italics for titles and the clock
+    property string sans: "IBM Plex Mono"
+    property string mono: "IBM Plex Mono"
+    property string serif: "Bodoni Moda"
   }
 
   readonly property int _r: Settings.appearance.rounding
