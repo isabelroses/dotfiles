@@ -9,9 +9,8 @@
   imagemagick,
   librsvg,
   makeFontsConf,
-  fraunces,
-  inter,
-  jetbrains-mono,
+  bodoni-moda,
+  ibm-plex,
 }:
 let
   inherit (lib.attrsets)
@@ -36,7 +35,7 @@ let
 
   extra = import ./extra.nix;
 
-  # oledpuccin, from the shared palette
+  # hermit, from the shared palette
   c = {
     inherit (inputs.self.lib.palette)
       base
@@ -102,15 +101,15 @@ let
     id:
     writeText "${id}.svg" ''
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-        <rect x="2" y="2" width="60" height="60" rx="16" fill="${c.raised}" stroke="${c.borderStrong}" stroke-width="3"/>
-        <text x="32" y="43" text-anchor="middle" font-family="Fraunces 72pt" font-size="32" fill="${c.text}">${
+        <rect x="2" y="2" width="60" height="60" fill="${c.raised}" stroke="${c.borderStrong}" stroke-width="3"/>
+        <text x="32" y="43" text-anchor="middle" font-family="Bodoni Moda Italic" font-size="32" fill="${c.text}">${
           toUpper (builtins.substring 0 1 (label (lib.strings.removePrefix "os-" id)))
         }</text>
       </svg>
     '';
   routerIcon = writeText "os-router.svg" ''
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="${c.muted}" stroke-width="4" stroke-linecap="round">
-      <rect x="6" y="34" width="52" height="20" rx="8"/>
+      <rect x="6" y="34" width="52" height="20"/>
       <path d="M20 34 L14 12 M44 34 L50 12"/>
       <circle cx="18" cy="44" r="1.5" fill="${c.accent}" stroke="${c.accent}"/>
       <circle cx="28" cy="44" r="1.5" fill="${c.muted}"/>
@@ -170,7 +169,7 @@ let
   service =
     id:
     ''<TD FIXEDSIZE="TRUE" WIDTH="20" HEIGHT="18" ALIGN="RIGHT">${img id}</TD><TD ALIGN="LEFT">${
-      font "Inter" 10 c.text (label id)
+      font "IBM Plex Mono" 10 c.text (label id)
     }</TD>'';
 
   grid =
@@ -191,28 +190,30 @@ let
   card =
     h:
     let
-      mono = font "JetBrains Mono" 9 c.subtle;
+      mono = font "IBM Plex Mono" 9 c.subtle;
       profiles = h.profiles or [ ];
       services = h.services or [ ];
 
       summary =
         if profiles != [ ] then
-          font "Inter" 10 c.text (dotted profiles)
+          font "IBM Plex Mono" 10 c.text (dotted profiles)
         else
-          font "Inter" 10 c.muted h.kind;
+          font "IBM Plex Mono" 10 c.muted h.kind;
 
       facts = concatStringsSep "    " (
-        optional (profiles != [ ]) (font "Inter" 9 c.muted h.kind)
+        optional (profiles != [ ]) (font "IBM Plex Mono" 9 c.muted h.kind)
         ++ optional (h.ipv4 or null != null) (mono h.ipv4)
-        ++ optional (h.tailnetIp or null != null) (font "Inter" 9 c.accent "●" + "  " + mono h.tailnetIp)
-        ++ optional (h ? note) (font "Inter" 9 c.muted h.note)
+        ++ optional (h.tailnetIp or null != null) (
+          font "IBM Plex Mono" 9 c.accent "●" + "  " + mono h.tailnetIp
+        )
+        ++ optional (h ? note) (font "IBM Plex Mono" 9 c.muted h.note)
       );
     in
     concatStrings [
-      ''<<TABLE BORDER="1" STYLE="rounded" COLOR="${c.border}" BGCOLOR="${c.surface}" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">''
+      ''<<TABLE BORDER="1" COLOR="${c.border}" BGCOLOR="${c.surface}" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3">''
       (spacer 4)
       ''<TR>${pad}<TD COLSPAN="4" ALIGN="LEFT">${
-        font "Fraunces 72pt" 20 c.text h.name
+        font "Bodoni Moda Italic" 20 c.text h.name
       }</TD><TD ROWSPAN="2" ALIGN="RIGHT" VALIGN="TOP">${img "os-${h.os}"}</TD>${pad}</TR>''
       ''<TR>${pad}<TD COLSPAN="4" ALIGN="LEFT">${summary}</TD>${pad}</TR>''
       (optionalString (facts != "") ''<TR>${pad}<TD COLSPAN="5" ALIGN="LEFT">${facts}</TD>${pad}</TR>'')
@@ -223,7 +224,9 @@ let
         + spacer 4
         + concatMapStrings (
           r:
-          ''<TR>${pad}<TD COLSPAN="2" ALIGN="LEFT">${font "Inter" 10 c.text r.label}</TD><TD COLSPAN="3" ALIGN="LEFT">${font "Inter" 10 c.muted r.text}</TD>${pad}</TR>''
+          ''<TR>${pad}<TD COLSPAN="2" ALIGN="LEFT">${
+            font "IBM Plex Mono" 10 c.text r.label
+          }</TD><TD COLSPAN="3" ALIGN="LEFT">${font "IBM Plex Mono" 10 c.muted r.text}</TD>${pad}</TR>''
         ) h.rows
       ))
       (spacer 4)
@@ -237,9 +240,9 @@ let
 
   cluster = id: label: body: ''
     subgraph "cluster_${id}" {
-      label=<${font "Fraunces 72pt" 16 c.muted label}>;
+      label=<${font "Bodoni Moda Italic" 16 c.muted label}>;
       labeljust=l; labelloc=b;
-      style=rounded; color="${c.border}"; penwidth=1.2; margin=22;
+      color="${c.border}"; penwidth=1.2; margin=22;
       ${body}
     }
   '';
@@ -251,20 +254,22 @@ let
   edges = pred: f: concatStringsSep "\n" (mapAttrsToList f (filterAttrs (_: pred) hosts));
 
   legendItem = mark: colour: text: ''
-    <TD>${font "Inter" 10 colour mark}</TD><TD WIDTH="6"></TD><TD>${font "Inter" 10 c.muted text}</TD><TD WIDTH="28"></TD>
+    <TD>${font "IBM Plex Mono" 10 colour mark}</TD><TD WIDTH="6"></TD><TD>${
+      font "IBM Plex Mono" 10 c.muted text
+    }</TD><TD WIDTH="28"></TD>
   '';
 
   dot = ''
     digraph topology {
       graph [
         rankdir=TB, bgcolor="${c.base}", pad=0.5, nodesep=0.45, ranksep=0.8,
-        fontname="Inter", newrank=true
+        fontname="IBM Plex Mono", newrank=true
       ];
-      node [shape=plain, fontname="Inter"];
+      node [shape=plain, fontname="IBM Plex Mono"];
       edge [arrowhead=none, color="${c.borderStrong}", penwidth=1.3];
 
-      internet [label=<<TABLE BORDER="1" STYLE="rounded" COLOR="${c.border}" BGCOLOR="${c.surface}" CELLPADDING="10"><TR><TD>${
-        font "Fraunces 72pt" 18 c.muted "internet"
+      internet [label=<<TABLE BORDER="1" COLOR="${c.border}" BGCOLOR="${c.surface}" CELLPADDING="10"><TR><TD>${
+        font "Bodoni Moda Italic" 18 c.muted "internet"
       }</TD></TR></TABLE>>];
       ${cluster "cloud" "cloud" ''
         ${hostNodes "cloud"}
@@ -294,7 +299,7 @@ let
         n: h:
         edge h.relay.via n
           ''color="${c.accent}", style=dashed, constraint=false, label=<${
-            font "Inter" 9 c.accent (dotted (map label h.relay.services))
+            font "IBM Plex Mono" 9 c.accent (dotted (map label h.relay.services))
           }>''
       )}
 
@@ -321,9 +326,8 @@ runCommand "topology"
     ];
     FONTCONFIG_FILE = makeFontsConf {
       fontDirectories = [
-        fraunces
-        inter
-        jetbrains-mono
+        bodoni-moda
+        (ibm-plex.override { families = [ "mono" ]; })
       ];
     };
     passAsFile = [ "dot" ];

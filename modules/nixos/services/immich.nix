@@ -264,7 +264,8 @@ in
             welcomeTemplate = "";
           };
 
-          # oledpuccin in dark mode; light mode stays immich's own
+          # hermit colours in dark mode, light mode keeps immich's own; square
+          # corners and mono type in both
           theme.customCss =
             let
               p = self.lib.palette;
@@ -283,6 +284,14 @@ in
                 --immich-ui-dark: ${p.text};
                 --immich-ui-muted: ${p.textMuted};
                 --immich-ui-gray: ${p.surface};
+              }
+
+              *, *::before, *::after {
+                border-radius: 0 !important;
+              }
+
+              body {
+                font-family: "IBM Plex Mono", ui-monospace, monospace;
               }
             '';
 

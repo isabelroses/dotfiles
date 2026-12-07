@@ -96,28 +96,44 @@ in
                   /* shadcn's accent is the hover fill, not the brand colour */
                   --accent: ${hsl.overlay} !important;
                   --accent-foreground: ${hsl.text} !important;
-                  --destructive: ${hsl.red} !important;
+                  --destructive: ${hsl.alert} !important;
                   --destructive-foreground: ${hsl.textOnAccent} !important;
                   --border: ${hsl.border} !important;
                   --input: ${hsl.border} !important;
                   --ring: ${hsl.accent} !important;
+                  --radius: 0 !important;
                 }
 
+                /* no hue: up is ink, degraded is muted, down is the alert */
                 .bg-success,
                 .bg-green-400, .bg-green-500, .bg-green-700 {
-                  background-color: ${p.green} !important;
+                  background-color: ${p.text} !important;
                 }
                 .bg-red-400, .bg-red-500, .bg-red-600, .bg-red-700 {
-                  background-color: ${p.red} !important;
+                  background-color: ${p.alert} !important;
                 }
                 .bg-yellow-400, .bg-yellow-500 {
-                  background-color: ${p.yellow} !important;
+                  background-color: ${p.textMuted} !important;
                 }
 
                 .text-white.bg-green-400, .text-white.bg-green-500, .text-white.bg-green-700,
                 .text-white.bg-red-400, .text-white.bg-red-500, .text-white.bg-red-600, .text-white.bg-red-700,
                 .text-white.bg-yellow-400, .text-white.bg-yellow-500 {
-                  color: #000 !important;
+                  color: ${p.base} !important;
+                }
+
+                /* hairlines, square corners, mono body and serif italic titles */
+                *, *::before, *::after {
+                  border-radius: 0 !important;
+                  box-shadow: none !important;
+                }
+                body {
+                  font-family: "IBM Plex Mono", ui-monospace, monospace !important;
+                }
+                h1, h2 {
+                  font-family: "Bodoni Moda", "Didot", "Bodoni 72", serif !important;
+                  font-style: italic;
+                  font-weight: 400 !important;
                 }
 
                 footer, #settings {

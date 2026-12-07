@@ -21,7 +21,7 @@
     }
     {
       name = "palette";
-      description = "oledpuccin, the colours everything the fleet serves uses";
+      description = "hermit, the colours everything the fleet serves uses";
     }
     {
       name = "validators";

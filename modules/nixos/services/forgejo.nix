@@ -44,13 +44,62 @@ in
     ];
 
     catppuccin.sources.gitea = mkForce (
-      pkgs.runCommandLocal "catppuccin-gitea-oledpuccin" { } ''
+      pkgs.runCommandLocal "catppuccin-gitea-hermit" { } ''
         cp -r ${options.catppuccin.sources.default.gitea} $out
         chmod u+w $out
-        cat > $out/theme-oledpuccin.css <<'EOF'
+        cat > $out/theme-hermit.css <<'EOF'
+        /* mocha keeps the syntax and diff colours, everything else is hermit */
         @import "./theme-catppuccin-mocha-pink.css";
 
         :root {
+          --fonts-proportional: "IBM Plex Mono", ui-monospace, monospace;
+          --fonts-monospace: "Berkeley Mono", "IBM Plex Mono", ui-monospace, monospace;
+          --border-radius: 0;
+          --border-radius-medium: 0;
+          --border-radius-large: 0;
+          --border-radius-full: 0;
+
+          /* ink is the accent */
+          --color-accent: ${p.accent};
+          --color-primary: ${p.accent};
+          --color-primary-contrast: ${p.textOnAccent};
+          --color-primary-hover: color-mix(in srgb, ${p.accent} 85%, ${p.base});
+          --color-primary-dark-1: color-mix(in srgb, ${p.accent} 90%, ${p.base});
+          --color-primary-dark-2: color-mix(in srgb, ${p.accent} 80%, ${p.base});
+          --color-primary-dark-3: color-mix(in srgb, ${p.accent} 70%, ${p.base});
+          --color-primary-dark-4: color-mix(in srgb, ${p.accent} 60%, ${p.base});
+          --color-primary-dark-5: color-mix(in srgb, ${p.accent} 50%, ${p.base});
+          --color-primary-dark-6: color-mix(in srgb, ${p.accent} 40%, ${p.base});
+          --color-primary-dark-7: color-mix(in srgb, ${p.accent} 30%, ${p.base});
+          --color-primary-light-1: color-mix(in srgb, ${p.accent} 90%, white);
+          --color-primary-light-2: color-mix(in srgb, ${p.accent} 80%, white);
+          --color-primary-light-3: color-mix(in srgb, ${p.accent} 70%, white);
+          --color-primary-light-4: color-mix(in srgb, ${p.accent} 60%, white);
+          --color-primary-light-5: color-mix(in srgb, ${p.accent} 50%, white);
+          --color-primary-light-6: color-mix(in srgb, ${p.accent} 40%, white);
+          --color-primary-light-7: color-mix(in srgb, ${p.accent} 30%, white);
+          --color-primary-alpha-10: color-mix(in srgb, ${p.accent} 10%, transparent);
+          --color-primary-alpha-20: color-mix(in srgb, ${p.accent} 20%, transparent);
+          --color-primary-alpha-30: color-mix(in srgb, ${p.accent} 30%, transparent);
+          --color-primary-alpha-40: color-mix(in srgb, ${p.accent} 40%, transparent);
+          --color-primary-alpha-50: color-mix(in srgb, ${p.accent} 50%, transparent);
+          --color-primary-alpha-60: color-mix(in srgb, ${p.accent} 60%, transparent);
+          --color-primary-alpha-70: color-mix(in srgb, ${p.accent} 70%, transparent);
+          --color-primary-alpha-80: color-mix(in srgb, ${p.accent} 80%, transparent);
+          --color-primary-alpha-90: color-mix(in srgb, ${p.accent} 90%, transparent);
+
+          --color-text: ${p.text};
+          --color-text-dark: ${p.text};
+          --color-text-focus: ${p.text};
+          --color-text-light: ${p.textMuted};
+          --color-text-light-1: ${p.textMuted};
+          --color-text-light-2: ${p.textSubtle};
+          --color-text-light-3: ${p.textSubtle};
+          --color-light-border: ${p.border};
+          --color-input-border: ${p.border};
+          --color-input-border-hover: ${p.borderStrong};
+          --color-red: ${p.alert};
+
           --color-body: ${p.base};
           --color-navbar: ${p.base};
           --color-nav-bg: ${p.base};
@@ -127,11 +176,11 @@ in
           DEFAULT.APP_NAME = "iztea";
           attachment.ALLOWED_TYPES = "*/*";
 
-          # the theme picker offers oledpuccin and the stock ones; catppuccin's
+          # the theme picker offers hermit and the stock ones; catppuccin's
           # other flavours stay on disk but off the list
           ui = {
-            DEFAULT_THEME = mkForce "oledpuccin";
-            THEMES = mkForce "oledpuccin,catppuccin-mocha-pink,forgejo-auto,forgejo-light,forgejo-dark";
+            DEFAULT_THEME = mkForce "hermit";
+            THEMES = mkForce "hermit,catppuccin-mocha-pink,forgejo-auto,forgejo-light,forgejo-dark";
           };
 
           "ui.meta" = {

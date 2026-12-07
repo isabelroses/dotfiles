@@ -1,4 +1,5 @@
-/* Oledppuccin for Jellyfin 12.x: catppuccin mocha, pink, on true black
+/* hermit for Jellyfin 12.x: bone on near black, hairlines, no radii, mono
+ * type; the catppuccin theme underneath only supplies the layout fixes
  *
  * theme.css is catppuccin/jellyfin#63 (12.3+ default layout support), pinned
  * to its commit. Once it merges, swap it for
@@ -20,22 +21,21 @@
   --hover-background: @overlay@;
   --hover-background-transparent: @overlay@cc;
 
-  --border: #ffffff14;
+  --border: @border@;
+  --dimmer-text: @textMuted@;
 
   /* jellyfin's own card rounding var, used by cards, posters and blurhash */
-  --jf-card-borderRadius: 0.6em;
+  --jf-card-borderRadius: 0;
 
-  /* header: translucent black instead of a grey slab */
-  --jf-palette-AppBar-defaultBg: #000000b3;
-  --jf-palette-AppBar-transparentBg: #00000066;
+  /* header: the page colour, ruled off by a hairline */
+  --jf-palette-AppBar-defaultBg: @base@;
+  --jf-palette-AppBar-transparentBg: @base@cc;
 }
 
 /* ---------- header ---------- */
 
 .MuiAppBar-root,
 .skinHeader-withBackground {
-  backdrop-filter: blur(16px) saturate(1.3);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
   border-bottom: 1px solid var(--border);
   box-shadow: none !important;
 }
@@ -75,11 +75,11 @@
 
 /* the ribbon under the backdrop is a translucent paper band by default */
 .detailRibbon {
-  background: linear-gradient(180deg, transparent, #000 90%) !important;
+  background: linear-gradient(180deg, transparent, @base@ 90%) !important;
 }
 
 /* the page-wide backdrop sits behind this scrim; jellyfin leaves it at .86
-   opacity so the art tints the whole page. keep the page true black, the
+   opacity so the art tints the whole page. keep the page its own colour, the
    hero image at the top is a separate element */
 .backgroundContainer.withBackdrop {
   background: var(--main-background) !important;
@@ -192,7 +192,7 @@
   background: var(--second-background) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--jf-card-borderRadius) !important;
-  box-shadow: 0 16px 48px #000 !important;
+  box-shadow: none !important;
 }
 
 .actionSheetContent {
@@ -201,7 +201,7 @@
 
 .actionSheetMenuItem,
 .MuiMenuItem-root {
-  border-radius: calc(var(--jf-card-borderRadius) - 0.2em) !important;
+  border-radius: 0 !important;
   background: transparent !important;
   transition:
     background 0.15s ease,
@@ -273,10 +273,34 @@
   border-radius: var(--jf-card-borderRadius);
   color: var(--main-background) !important;
   background: var(--main-color) !important;
-  font-weight: 700;
+  font-weight: 400;
+  font-size: 0.75em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid var(--main-color);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 #loginPage .loginDisclaimer button:hover {
-  filter: brightness(1.08);
+  color: var(--main-color) !important;
+  background: transparent !important;
 }
 
+
+/* ---------- type: mono for everything, serif italics for titles ---------- */
+
+body,
+.MuiTypography-root,
+.emby-button,
+.emby-input {
+  font-family: "IBM Plex Mono", ui-monospace, monospace !important;
+}
+
+.itemName,
+.sectionTitle,
+h1,
+h2 {
+  font-family: "Bodoni Moda", "Didot", "Bodoni 72", serif !important;
+  font-style: italic;
+  font-weight: 400 !important;
+}

@@ -106,100 +106,88 @@ in
           frontend.themes.mushroom_custom =
             let
               p = self.lib.palette;
-              c = {
-                inherit (p)
-                  rosewater
-                  pink
-                  mauve
-                  red
-                  peach
-                  yellow
-                  green
-                  teal
-                  sky
-                  blue
-                  lavender
-                  text
-                  base
-                  ;
-                subtext0 = p.textMuted;
-                overlay0 = p.textSubtle;
-                surface0 = p.border;
-                surface1 = p.borderStrong;
-                mantle = p.base;
-                crust = p.surface;
-              };
               rgb = name: lib.strings.replaceStrings [ " " ] [ ", " ] p.rgb.${name};
             in
             {
               modes.dark = { };
 
-              primary-color = c.pink;
-              accent-color = c.pink;
-              rgb-primary-color = rgb "pink";
-              rgb-accent-color = rgb "pink";
-              light-primary-color = c.rosewater;
-              dark-primary-color = c.mauve;
+              # hermit: ink is the accent, red only for errors
+              primary-color = p.accent;
+              accent-color = p.accent;
+              rgb-primary-color = rgb "accent";
+              rgb-accent-color = rgb "accent";
+              light-primary-color = p.text;
+              dark-primary-color = p.textMuted;
               text-primary-color = p.textOnAccent;
               text-accent-color = p.textOnAccent;
 
-              primary-text-color = c.text;
-              secondary-text-color = c.subtext0;
-              disabled-text-color = c.overlay0;
+              primary-text-color = p.text;
+              secondary-text-color = p.textMuted;
+              disabled-text-color = p.textSubtle;
               rgb-primary-text-color = rgb "text";
 
-              primary-background-color = c.base;
-              secondary-background-color = c.mantle;
-              lovelace-background = c.base;
-              card-background-color = c.base;
-              ha-card-background = c.base;
+              primary-font-family = ''"IBM Plex Mono", ui-monospace, monospace'';
+              paper-font-common-base_-_font-family = ''"IBM Plex Mono", ui-monospace, monospace'';
+              ha-card-border-radius = "0";
+              ha-dialog-border-radius = "0";
+              mush-chip-border-radius = "0";
+              mush-icon-border-radius = "0";
+              mush-control-border-radius = "0";
+              mush-badge-border-radius = "0";
+
+              primary-background-color = p.base;
+              secondary-background-color = p.base;
+              lovelace-background = p.base;
+              card-background-color = p.base;
+              ha-card-background = p.base;
               # popups and menus need a step up or they vanish into the page
-              ha-dialog-surface-background = c.crust;
-              mdc-theme-surface = c.crust;
+              ha-dialog-surface-background = p.surface;
+              mdc-theme-surface = p.surface;
 
-              app-header-background-color = c.base;
-              app-header-text-color = c.text;
-              sidebar-background-color = c.base;
-              sidebar-text-color = c.subtext0;
-              sidebar-icon-color = c.subtext0;
-              sidebar-selected-text-color = c.pink;
-              sidebar-selected-icon-color = c.pink;
+              app-header-background-color = p.base;
+              app-header-text-color = p.text;
+              sidebar-background-color = p.base;
+              sidebar-text-color = p.textMuted;
+              sidebar-icon-color = p.textMuted;
+              sidebar-selected-text-color = p.text;
+              sidebar-selected-icon-color = p.text;
 
-              border-color = c.surface0;
-              divider-color = c.surface0;
-              outline-color = c.surface1;
+              border-color = p.border;
+              divider-color = p.border;
+              outline-color = p.borderStrong;
 
-              state-icon-color = c.lavender;
-              state-active-color = c.pink;
-              state-on-color = c.pink;
-              state-off-color = c.overlay0;
-              state-unavailable-color = c.surface1;
+              state-icon-color = p.textMuted;
+              state-active-color = p.text;
+              state-on-color = p.text;
+              state-off-color = p.textSubtle;
+              state-unavailable-color = p.borderStrong;
 
-              error-color = c.red;
-              warning-color = c.peach;
-              success-color = c.green;
-              info-color = c.blue;
+              error-color = p.alert;
+              warning-color = p.textMuted;
+              success-color = p.text;
+              info-color = p.textMuted;
 
-              switch-checked-color = c.pink;
-              switch-checked-button-color = c.pink;
-              switch-checked-track-color = c.mauve;
-              switch-unchecked-button-color = c.overlay0;
-              switch-unchecked-track-color = c.surface0;
-              paper-slider-knob-color = c.pink;
-              paper-slider-active-color = c.pink;
-              paper-slider-container-color = c.surface0;
+              switch-checked-color = p.text;
+              switch-checked-button-color = p.text;
+              switch-checked-track-color = p.textMuted;
+              switch-unchecked-button-color = p.textSubtle;
+              switch-unchecked-track-color = p.border;
+              paper-slider-knob-color = p.text;
+              paper-slider-active-color = p.text;
+              paper-slider-container-color = p.border;
 
-              mush-rgb-state-light = rgb "yellow";
-              mush-rgb-red = rgb "red";
-              mush-rgb-pink = rgb "pink";
-              mush-rgb-purple = rgb "mauve";
-              mush-rgb-blue = rgb "blue";
-              mush-rgb-light-blue = rgb "sky";
-              mush-rgb-cyan = rgb "sky";
-              mush-rgb-teal = rgb "teal";
-              mush-rgb-green = rgb "green";
-              mush-rgb-yellow = rgb "yellow";
-              mush-rgb-orange = rgb "peach";
+              # mushroom tints entities by kind; with no hue they all read as ink
+              mush-rgb-state-light = rgb "text";
+              mush-rgb-red = rgb "alert";
+              mush-rgb-pink = rgb "text";
+              mush-rgb-purple = rgb "text";
+              mush-rgb-blue = rgb "text";
+              mush-rgb-light-blue = rgb "text";
+              mush-rgb-cyan = rgb "text";
+              mush-rgb-teal = rgb "text";
+              mush-rgb-green = rgb "text";
+              mush-rgb-yellow = rgb "text";
+              mush-rgb-orange = rgb "text";
               mush-rgb-grey = rgb "textSubtle";
               mush-rgb-disabled = rgb "borderStrong";
 

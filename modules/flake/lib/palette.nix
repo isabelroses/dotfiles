@@ -1,45 +1,77 @@
 let
   /**
     every colour as `#rrggbb`, by name. also merged into the palette itself,
-    so `palette.pink` and `palette.colors.pink` are the same
+    so `palette.text` and `palette.colors.text` are the same
+
+    hermit, after isabelroses.com: bone on near black, hairline rules, no
+    hue. the accent is the text colour, and red is kept for alerts
 
     # Example
 
     ```nix
-    palette.colors.surface
-    => "#0b0b11"
+    palette.colors.border
+    => "#2c2a27"
     ```
   */
   colors = {
-    base = "#000000";
-    surface = "#0b0b11";
-    surfaceRaised = "#11111b";
-    overlay = "#181825";
-    border = "#313244";
-    borderStrong = "#45475a";
-    text = "#cdd6f4";
-    textMuted = "#a6adc8";
-    textSubtle = "#6c7086";
-    textOnAccent = "#11111b";
+    base = "#0a0a0a";
+    surface = "#111110";
+    surfaceRaised = "#161514";
+    overlay = "#1c1b19";
+    border = "#2c2a27";
+    borderStrong = "#3d3a36";
+    text = "#e9e4da";
+    textMuted = "#8a857c";
+    textSubtle = "#5c5852";
+    textOnAccent = "#0a0a0a";
 
-    rosewater = "#f5e0dc";
-    flamingo = "#f2cdcd";
-    pink = "#f5c2e7";
-    mauve = "#cba6f7";
-    red = "#f38ba8";
-    maroon = "#eba0ac";
-    peach = "#fab387";
-    yellow = "#f9e2af";
+    # no colour accent, ink is the accent
+    accent = "#e9e4da";
+    alert = "#ff6b6b";
+
+    # hues only for the console and terminal ansi slots, never for ui
+    red = "#ff6b6b";
     green = "#a6e3a1";
-    teal = "#94e2d5";
-    sky = "#89dceb";
-    sapphire = "#74c7ec";
+    yellow = "#f9e2af";
     blue = "#89b4fa";
-    lavender = "#b4befe";
-
-    # one accent everywhere
-    accent = "#f5c2e7";
+    pink = "#f5c2e7";
+    teal = "#94e2d5";
   };
+
+  /**
+    the same names for light surfaces: ink on white
+
+    # Example
+
+    ```nix
+    palette.light.text
+    => "#000000"
+    ```
+  */
+  light = {
+    base = "#ffffff";
+    surface = "#f7f7f7";
+    surfaceRaised = "#efefef";
+    overlay = "#e6e6e6";
+    border = "#d6d6d6";
+    borderStrong = "#b8b8b8";
+    text = "#000000";
+    textMuted = "#666666";
+    textSubtle = "#8f8f8f";
+    textOnAccent = "#ffffff";
+
+    accent = "#000000";
+    alert = "#b42318";
+  };
+
+  hexByte = hex: (builtins.fromTOML "v = 0x${hex}").v;
+  toRgb =
+    hex:
+    toString (hexByte (builtins.substring 1 2 hex))
+    + " "
+    + toString (hexByte (builtins.substring 3 2 hex))
+    + " "
+    + toString (hexByte (builtins.substring 5 2 hex));
 
   /**
     every colour as space separated channels, for css that wraps them in
@@ -48,39 +80,45 @@ let
     # Example
 
     ```nix
-    palette.rgb.accent
-    => "245 194 231"
+    palette.rgb.text
+    => "233 228 218"
     ```
   */
-  rgb = {
-    base = "0 0 0";
-    surface = "11 11 17";
-    surfaceRaised = "17 17 27";
-    overlay = "24 24 37";
-    border = "49 50 68";
-    borderStrong = "69 71 90";
-    text = "205 214 244";
-    textMuted = "166 173 200";
-    textSubtle = "108 112 134";
-    textOnAccent = "17 17 27";
+  rgb = builtins.mapAttrs (_: toRgb) colors;
 
-    rosewater = "245 224 220";
-    flamingo = "242 205 205";
-    pink = "245 194 231";
-    mauve = "203 166 247";
-    red = "243 139 168";
-    maroon = "235 160 172";
-    peach = "250 179 135";
-    yellow = "249 226 175";
-    green = "166 227 161";
-    teal = "148 226 213";
-    sky = "137 220 235";
-    sapphire = "116 199 236";
-    blue = "137 180 250";
-    lavender = "180 190 254";
-
-    accent = "245 194 231";
-  };
+  round = x: builtins.floor (x + 0.5);
+  abs = x: if x < 0 then -x else x;
+  max3 =
+    a: b: c:
+    if a > b then (if a > c then a else c) else (if b > c then b else c);
+  min3 =
+    a: b: c:
+    if a < b then (if a < c then a else c) else (if b < c then b else c);
+  # float modulo, for the hue wheel
+  fmod = x: m: x - m * builtins.floor (x / m);
+  toHsl =
+    hex:
+    let
+      ch = i: hexByte (builtins.substring i 2 hex) / 255.0;
+      r = ch 1;
+      g = ch 3;
+      b = ch 5;
+      hi = max3 r g b;
+      lo = min3 r g b;
+      d = hi - lo;
+      l = (hi + lo) / 2;
+      s = if d == 0 then 0 else d / (1 - abs (2 * l - 1));
+      h =
+        if d == 0 then
+          0
+        else if hi == r then
+          60 * fmod ((g - b) / d) 6
+        else if hi == g then
+          60 * ((b - r) / d + 2)
+        else
+          60 * ((r - g) / d + 4);
+    in
+    "${toString (round h)} ${toString (round (s * 100))}% ${toString (round (l * 100))}%";
 
   /**
     every colour as `h s% l%`, for css that wraps it in `hsl()`
@@ -88,41 +126,18 @@ let
     # Example
 
     ```nix
-    palette.hsl.accent
-    => "316 72% 86%"
+    palette.hsl.text
+    => "40 25% 88%"
     ```
   */
-  hsl = {
-    base = "0 0% 0%";
-    surface = "240 21% 5%";
-    surfaceRaised = "240 23% 9%";
-    overlay = "240 21% 12%";
-    border = "237 16% 23%";
-    borderStrong = "234 13% 31%";
-    text = "226 64% 88%";
-    textMuted = "228 24% 72%";
-    textSubtle = "231 11% 47%";
-    textOnAccent = "240 23% 9%";
-
-    rosewater = "10 56% 91%";
-    flamingo = "0 59% 88%";
-    pink = "316 72% 86%";
-    mauve = "267 84% 81%";
-    red = "343 81% 75%";
-    maroon = "350 65% 77%";
-    peach = "23 92% 75%";
-    yellow = "41 86% 83%";
-    green = "115 54% 76%";
-    teal = "170 57% 73%";
-    sky = "189 71% 73%";
-    sapphire = "199 76% 69%";
-    blue = "217 92% 76%";
-    lavender = "232 97% 85%";
-
-    accent = "316 72% 86%";
-  };
+  hsl = builtins.mapAttrs (_: toHsl) colors;
 in
 colors
 // {
-  inherit colors rgb hsl;
+  inherit
+    colors
+    light
+    rgb
+    hsl
+    ;
 }

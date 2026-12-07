@@ -19,6 +19,8 @@ let
             base
             surface
             overlay
+            border
+            textMuted
             ;
         };
       }
