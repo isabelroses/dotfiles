@@ -8,8 +8,8 @@
   writeShellApplication,
   writeText,
 
-  fraunces,
-  inter,
+  bodoni-moda,
+  ibm-plex,
 
   fleetdoc,
   libdoc,
@@ -27,14 +27,17 @@ let
   rev = self.shortRev or self.dirtyShortRev or "unknown";
   date = self.lastModifiedDate or "";
 
-  # custom.css imports this for its oledpuccin colours
+  plexMono = ibm-plex.override { families = [ "mono" ]; };
+
+  # custom.css imports this for its hermit colours, dark and light
+  vars =
+    prefix: colors:
+    lib.strings.concatStrings (
+      lib.attrsets.mapAttrsToList (name: hex: "  --${prefix}-${name}: ${hex};\n") colors
+    );
   palette = writeText "palette.css" ''
     :root {
-    ${
-      lib.strings.concatStrings (
-        lib.attrsets.mapAttrsToList (name: hex: "  --palette-${name}: ${hex};\n") self.lib.palette.colors
-      )
-    }}
+    ${vars "palette" self.lib.palette.colors}${vars "palette-light" self.lib.palette.light}}
   '';
 in
 buildNpmPackage (finalAttrs: {
@@ -94,9 +97,10 @@ buildNpmPackage (finalAttrs: {
       pyftsubset "$1" --unicodes=${unicodes} --layout-features='*' \
         --flavor=woff2 --output-file="public/fonts/$2.woff2"
     }
-    subset '${fraunces}/share/fonts/truetype/Fraunces[SOFT,WONK,opsz,wght].ttf' fraunces
-    subset ${inter}/share/fonts/truetype/InterVariable.ttf inter
-    subset ${inter}/share/fonts/truetype/InterVariable-Italic.ttf inter-italic
+    subset '${bodoni-moda}/share/fonts/truetype/BodoniModa-Italic[opsz,wght].ttf' bodoni-moda-italic
+    subset ${plexMono}/share/fonts/truetype/IBMPlexMono-Regular.ttf plex-mono
+    subset ${plexMono}/share/fonts/truetype/IBMPlexMono-Bold.ttf plex-mono-bold
+    subset ${plexMono}/share/fonts/truetype/IBMPlexMono-Italic.ttf plex-mono-italic
   '';
 
   installPhase = ''

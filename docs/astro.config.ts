@@ -1,6 +1,5 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import starlightCatppuccin from '@catppuccin/starlight'
 
 export default defineConfig({
   site: "https://dotfiles.isabelroses.com",
@@ -16,11 +15,6 @@ export default defineConfig({
           href: "https://github.com/isabelroses/dotfiles",
         },
       ],
-      plugins: [starlightCatppuccin({
-        // pink, to match izshell's accent
-        dark: { flavor: "mocha", accent: "pink" },
-        light: { flavor: "latte", accent: "pink" },
-      })],
       customCss: ["./src/styles/custom.css"],
       components: {
         Footer: "./src/components/Footer.astro",

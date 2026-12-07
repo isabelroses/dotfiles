@@ -1,58 +1,252 @@
-@layer starlight, catppuccin, oled;
+@layer starlight, hermit;
 
-/* --palette-* custom properties, written from self.lib.palette by the nix build */
+/* --palette-* and --palette-light-* custom properties, written from
+   self.lib.palette by the nix build */
 @import "./palette.css";
 
 /* the nix build subsets these into public/fonts */
 @font-face {
-  font-family: "Fraunces";
-  src: url("/fonts/fraunces.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-italic.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Bodoni Moda";
+  src: url("/fonts/bodoni-moda-italic.woff2") format("woff2");
   font-style: italic;
+  font-weight: 400 900;
   font-display: swap;
 }
 
-@layer oled {
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plex-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plex-mono-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/plex-mono-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* hermit, after isabelroses.com: ink on bone, serif italics, hairlines, no
+   radii, no hue. the accent is the text colour, red is kept for alerts */
+@layer hermit {
   :root {
-    --sl-font: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --garden-serif: "Fraunces", ui-serif, Georgia, serif;
-  }
+    --sl-font: "IBM Plex Mono", ui-monospace, monospace;
+    --sl-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --hermit-serif: "Bodoni Moda", "Didot", "Bodoni 72", serif;
 
-  /* oledpuccin: mocha text and accents over true black, stepping up to
-     surface and raised. scoped to dark, since this layer outranks the light
-     theme's own values whatever their specificity */
-  :root[data-theme="dark"] {
-    --sl-color-black: var(--palette-base);
-    --sl-color-gray-7: var(--palette-surface);
-    --sl-color-gray-6: var(--palette-surfaceRaised);
+    --sl-color-white: var(--palette-text);
+    --sl-color-gray-1: var(--palette-text);
+    --sl-color-gray-2: var(--palette-text);
+    --sl-color-gray-3: var(--palette-textMuted);
+    --sl-color-gray-4: var(--palette-textSubtle);
     --sl-color-gray-5: var(--palette-border);
-    --sl-color-hairline: var(--palette-border);
-    --sl-color-hairline-light: var(--palette-borderStrong);
-    --sl-color-hairline-shade: var(--palette-surface);
+    --sl-color-gray-6: var(--palette-surface);
+    --sl-color-gray-7: var(--palette-surface);
+    --sl-color-black: var(--palette-base);
+
+    --hermit-alert: var(--palette-alert);
+
+    --sl-shadow-sm: none;
+    --sl-shadow-md: none;
+    --sl-shadow-lg: none;
   }
 
-  /* serif for titles only, everything else stays Inter */
+  :root[data-theme="light"] {
+    --sl-color-white: var(--palette-light-text);
+    --sl-color-gray-1: var(--palette-light-text);
+    --sl-color-gray-2: var(--palette-light-text);
+    --sl-color-gray-3: var(--palette-light-textMuted);
+    --sl-color-gray-4: var(--palette-light-textSubtle);
+    --sl-color-gray-5: var(--palette-light-border);
+    --sl-color-gray-6: var(--palette-light-surface);
+    --sl-color-gray-7: var(--palette-light-surface);
+    --sl-color-black: var(--palette-light-base);
+
+    --hermit-alert: var(--palette-light-alert);
+  }
+
+  /* every scale collapses onto ink; asides differ by label, not colour,
+     except danger which takes the alert */
+  :root,
+  :root[data-theme="light"] {
+    --sl-color-text: var(--sl-color-white);
+    --sl-color-text-accent: var(--sl-color-white);
+    --sl-color-text-invert: var(--sl-color-black);
+
+    --sl-color-accent-low: color-mix(in srgb, var(--sl-color-white) 6%, transparent);
+    --sl-color-accent: var(--sl-color-white);
+    --sl-color-accent-high: var(--sl-color-white);
+
+    --sl-color-orange-low: transparent;
+    --sl-color-orange: var(--sl-color-white);
+    --sl-color-orange-high: var(--sl-color-white);
+    --sl-color-green-low: transparent;
+    --sl-color-green: var(--sl-color-white);
+    --sl-color-green-high: var(--sl-color-white);
+    --sl-color-blue-low: transparent;
+    --sl-color-blue: var(--sl-color-white);
+    --sl-color-blue-high: var(--sl-color-white);
+    --sl-color-purple-low: transparent;
+    --sl-color-purple: var(--sl-color-white);
+    --sl-color-purple-high: var(--sl-color-white);
+    --sl-color-red-low: transparent;
+    --sl-color-red: var(--hermit-alert);
+    --sl-color-red-high: var(--hermit-alert);
+
+    --sl-color-bg-nav: var(--sl-color-black);
+    --sl-color-bg-sidebar: var(--sl-color-black);
+    --sl-color-bg-inline-code: color-mix(in srgb, var(--sl-color-white) 6%, transparent);
+    --sl-color-bg-accent: var(--sl-color-white);
+    --sl-color-hairline: var(--sl-color-gray-5);
+    --sl-color-hairline-light: var(--sl-color-gray-5);
+    --sl-color-hairline-shade: var(--sl-color-gray-5);
+  }
+
+  ::selection {
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
+  }
+
+  /* no radii anywhere */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  /* links: ink with a hairline underline, not a hue */
+  .sl-markdown-content a:not(:where(.not-content *)) {
+    color: var(--sl-color-white);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .sl-markdown-content a:not(:where(.not-content *)):hover {
+    color: var(--sl-color-gray-3);
+  }
+
+  /* serif italics for titles; everything else stays mono */
   h1#_top,
   .hero h1,
   .site-title,
-  .card .title {
-    font-family: var(--garden-serif);
-    font-weight: 500;
+  .card .title,
+  .sl-link-card .title,
+  .sl-markdown-content :is(h2, h3) {
+    font-family: var(--hermit-serif);
+    font-style: italic;
+    font-weight: 400;
     letter-spacing: -0.01em;
+  }
+
+  .site-title {
+    font-size: 1.35rem;
+    color: var(--sl-color-white);
+  }
+
+  /* section labels: small tracked caps, like the rule headings on the site */
+  .sidebar-content .group-label,
+  .sidebar-content summary .large,
+  .right-sidebar-panel h2 {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+  }
+
+  .right-sidebar-panel a:not(:hover):not([aria-current="true"]) {
+    color: var(--sl-color-gray-3);
+  }
+
+  /* the current page is underlined, not filled */
+  .sidebar-content a[aria-current="page"] {
+    background: transparent;
+    color: var(--sl-color-white);
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+  }
+
+  header,
+  .right-sidebar,
+  .content-panel {
+    border-color: var(--sl-color-hairline);
+  }
+
+  /* buttons: outlined, tracked caps, invert on hover */
+  .sl-link-button {
+    border: 1px solid var(--sl-color-white);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition:
+      background 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* starlight's minimal variant has no side padding; it has a border now */
+  .sl-link-button.minimal {
+    padding-inline: 1.25rem;
+  }
+
+  .sl-link-button.primary {
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
+  }
+
+  .sl-link-button:hover {
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
+  }
+
+  .sl-link-button.primary:hover {
+    background: transparent;
+    color: var(--sl-color-white);
+  }
+
+  .sl-link-card {
+    border-color: var(--sl-color-hairline);
+    box-shadow: none;
+  }
+
+  .sl-link-card:hover {
+    border-color: var(--sl-color-white);
+    background: color-mix(in srgb, var(--sl-color-white) 4%, transparent);
+  }
+
+  site-search button,
+  site-search kbd {
+    border-color: var(--sl-color-hairline);
+    background: transparent;
+  }
+
+  .expressive-code pre {
+    --code-background: var(--sl-color-gray-6);
+  }
+
+  .expressive-code .frame {
+    box-shadow: none;
+  }
+
+  .starlight-aside {
+    border: 1px solid var(--sl-color-hairline);
+    border-left: 2px solid var(--sl-color-asides-border);
+    background: transparent;
+  }
+
+  .starlight-aside__title {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
   }
 }
