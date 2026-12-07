@@ -196,6 +196,22 @@ in
               ha-card-border-color = "rgba(0,0,0,0)";
             };
 
+          # gatus fires this event when an endpoint goes down or comes back
+          "automation nix" = lib.lists.singleton {
+            alias = "Gatus alert to phone";
+            triggers = lib.lists.singleton {
+              trigger = "event";
+              event_type = "gatus_alert";
+            };
+            actions = lib.lists.singleton {
+              action = "notify.mobile_app_pixel_7a";
+              data = {
+                title = "{{ trigger.event.data.endpoint }}";
+                message = "{{ 'down' if trigger.event.data.status == 'triggered' else 'back up' }}";
+              };
+            };
+          };
+
           # let things made in the ui live alongside the nix config
           "automation ui" = "!include automations.yaml";
           "scene ui" = "!include scenes.yaml";

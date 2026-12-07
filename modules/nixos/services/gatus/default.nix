@@ -16,6 +16,10 @@ let
   rdomain = config.networking.domain;
   cfg = config.garden.services.gatus;
 
+  # mine go to home assistant on freyja, which notifies my phone; tgc keeps
+  # its own discord
+  alertType = if cfg.isPersonal then "homeassistant" else "discord";
+
   # gatus has no concept of a global default interval, so we apply one
   # (alongside some sane default conditions) to every endpoint below.
   # https://gatus.io/docs
@@ -28,7 +32,7 @@ let
     {
       interval = "5m";
       conditions = if defaultConditions then ([ "[STATUS] == 200" ] ++ conditions) else conditions;
-      alerts = [ { type = "discord"; } ];
+      alerts = [ { type = alertType; } ];
     }
     // (removeAttrs endpoint [
       "defaultConditions"
@@ -142,9 +146,14 @@ in
               '';
           };
 
-          alerting.discord = {
-            webhook-url = "$GATUS_DISCORD_WEBHOOK";
-          };
+          alerting.${alertType} =
+            if cfg.isPersonal then
+              {
+                url = "http://${config.garden.fleet.freyja.tailnetIp}:8123";
+                token = "$GATUS_HA_TOKEN";
+              }
+            else
+              { webhook-url = "$GATUS_DISCORD_WEBHOOK"; };
 
           storage = {
             type = "sqlite";
