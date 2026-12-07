@@ -40,6 +40,14 @@
   box-shadow: none !important;
 }
 
+/* the video player reuses the header as a tall gradient over the picture;
+   hairlines there just cut across the video. the class only exists while
+   the player is open, so it scopes every header on that page */
+body:has(.osdHeader) .MuiAppBar-root,
+body:has(.osdHeader) .skinHeader {
+  border: none !important;
+}
+
 /* ---------- cards ---------- */
 
 /* hover ring drawn inside the card: scroller rows clip anything outside it,
