@@ -1,10 +1,14 @@
 {
   lib,
   pkgs,
+  self,
   config,
   extpkgs,
   ...
 }:
+let
+  p = self.lib.palette;
+in
 {
   programs.vicinae = {
     enable = config.garden.profiles.graphical.enable && pkgs.stdenv.hostPlatform.isLinux;
@@ -14,18 +18,31 @@
     enableFirefoxIntegration = false;
     enableLibrewolfIntegration = false;
 
-    themes.oledppuccin = {
+    # hermit: bone on near black, ink as the accent
+    themes.hermit = {
       meta = {
         version = 1;
-        name = "Oledppuccin";
-        description = "Oledppuccin";
+        name = "Hermit";
+        description = "Hermit";
         variant = "dark";
-        inherits = "catppuccin-${config.catppuccin.flavor}";
+        inherits = "catppuccin-mocha";
       };
 
-      colors.core = {
-        background = "#000000";
-        secondary_background = "#010101";
+      colors = {
+        core = {
+          background = p.base;
+          foreground = p.text;
+          secondary_background = p.surface;
+          inherit (p) border;
+          inherit (p) accent;
+        };
+
+        list.item.selection = {
+          background = p.overlay;
+          secondary_background = p.surfaceRaised;
+        };
+
+        grid.item.background = p.surfaceRaised;
       };
     };
 
@@ -39,8 +56,8 @@
       compact_mode.enabled = true;
 
       theme = {
-        dark.name = lib.mkForce "oledppuccin";
-        light.name = lib.mkForce "oledppuccin";
+        dark.name = lib.mkForce "hermit";
+        light.name = lib.mkForce "hermit";
       };
     };
 

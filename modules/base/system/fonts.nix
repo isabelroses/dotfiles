@@ -10,10 +10,9 @@
 
       source-sans
       source-serif
-      fraunces # display serif for the quickshell bar
+      bodoni-moda # hermit display serif, for titles
 
       dejavu_fonts
-      inter
 
       noto-fonts
 
@@ -27,6 +26,9 @@
       material-icons
       material-design-icons
       ;
+
+    # hermit ui type
+    plex-mono = pkgs.ibm-plex.override { families = [ "mono" ]; };
 
     inherit (pkgs.nerd-fonts) symbols-only;
   };

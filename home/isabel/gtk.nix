@@ -1,6 +1,7 @@
 {
   lib,
   pkgs,
+  self,
   config,
   osClass,
   ...
@@ -8,7 +9,6 @@
 let
   inherit (lib.modules) mkIf;
   cfg = config.garden.style;
-  ctp = config.catppuccin;
 
   schema = pkgs.gsettings-desktop-schemas;
 
@@ -19,6 +19,53 @@ let
       border-radius: 0;
     }
   '';
+
+  # catppuccin-gtk only knows catppuccin, so build mocha and swap each of its
+  # colours for the hermit one in the compiled css, as hex and as the
+  # `r, g, b` sass writes inside rgba()
+  p = self.lib.palette;
+  hermitFor = {
+    "#1e1e2e" = p.base; # base
+    "#181825" = p.base; # mantle
+    "#11111b" = p.base; # crust
+    "#313244" = p.overlay; # surface0
+    "#45475a" = p.border; # surface1
+    "#585b70" = p.borderStrong; # surface2
+    "#6c7086" = p.textSubtle; # overlay0
+    "#7f849c" = p.textMuted; # overlay1
+    "#9399b2" = p.textMuted; # overlay2
+    "#a6adc8" = p.textMuted; # subtext0
+    "#bac2de" = p.text; # subtext1
+    "#cdd6f4" = p.text; # text
+    "#f5c2e7" = p.accent; # pink, the accent it was built with
+    "#f38ba8" = p.alert; # red
+    "#eff1f5" = p.text; # colloid's dark variant writes text in latte base
+  };
+  # colloid's black backgrounds; hex only, so rgba(0, 0, 0, …) shadows stay
+  hermitForHex = {
+    "#000000" = p.base;
+    "#010101" = p.surface;
+  };
+  channels =
+    hex:
+    lib.strings.concatMapStringsSep ", "
+      (i: toString (lib.trivial.fromHexString (builtins.substring i 2 hex)))
+      [
+        1
+        3
+        5
+      ];
+  recolour =
+    lib.strings.concatStrings (
+      lib.attrsets.mapAttrsToList (from: to: ''
+        -e 's/${from}\b/${to}/gI' -e 's/(${channels from},/(${channels to},/g' \
+      '') hermitFor
+    )
+    + lib.strings.concatStrings (
+      lib.attrsets.mapAttrsToList (from: to: ''
+        -e 's/${from}\b/${to}/gI' \
+      '') hermitForHex
+    );
 in
 {
   config = mkIf (config.garden.profiles.graphical.enable && osClass == "nixos") {
@@ -53,12 +100,13 @@ in
       enable = true;
 
       theme = {
-        name = "catppuccin-${ctp.flavor}-${ctp.accent}-standard";
+        # mocha pink is what hermitFor maps from, whatever catppuccin is set to
+        name = "catppuccin-mocha-pink-standard";
         package =
           (pkgs.catppuccin-gtk.override {
             size = "standard";
-            accents = [ ctp.accent ];
-            variant = ctp.flavor;
+            accents = [ "pink" ];
+            variant = "mocha";
           }).overrideAttrs
             (oa: {
               nativeBuildInputs = oa.nativeBuildInputs or [ ] ++ [
@@ -71,9 +119,10 @@ in
                 cd -
               '';
 
-              # square off windows for both gtk3 and gtk4
+              # recolour to hermit and square off windows, for gtk3 and gtk4
               postInstall = oa.postInstall or "" + ''
                 for css in $out/share/themes/*/gtk-{3,4}.0/gtk{,-dark}.css; do
+                  sed -i ${recolour} "$css"
                   echo ${lib.strings.escapeShellArg squareWindowsCss} >> "$css"
                 done
               '';
@@ -81,7 +130,9 @@ in
       };
 
       font = {
-        inherit (cfg.fonts) name size;
+        # ui type is hermit's mono; berkeley stays in the terminal
+        name = "IBM Plex Mono";
+        inherit (cfg.fonts) size;
       };
 
       colorScheme = "dark";

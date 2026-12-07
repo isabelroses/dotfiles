@@ -26,8 +26,8 @@ hl.config({
       xray = false,
     },
     shadow = {
-      color = "rgb(11111B)",
-      color_inactive = "rgba(11111B00)",
+      color = "rgb(0a0a0a)",
+      color_inactive = "rgba(0a0a0a00)",
     },
   },
 
@@ -41,8 +41,8 @@ hl.config({
 
   group = {
     col = {
-      border_active = colors.rosewater,
-      border_inactive = colors.surface1,
+      border_active = "rgb(e9e4da)",
+      border_inactive = "rgb(2c2a27)",
     },
     groupbar = {
       font_size = 12,

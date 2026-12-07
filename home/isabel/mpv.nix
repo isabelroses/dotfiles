@@ -162,11 +162,11 @@ in
           fullscreen_button = "no";
 
           hover_effect = "color";
-          hover_effect_color = "#74c7ec";
-          seekbarfg_color = "#74c7ec";
-          seekbarbg_color = "#181825";
-          seek_handle_color = "#74c7ec";
-          seek_handle_border_color = "#1e1e2e";
+          hover_effect_color = "#e9e4da";
+          seekbarfg_color = "#e9e4da";
+          seekbarbg_color = "#2c2a27";
+          seek_handle_color = "#e9e4da";
+          seek_handle_border_color = "#0a0a0a";
         };
 
         videoclip = {
