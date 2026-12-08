@@ -32,11 +32,11 @@ retry() {
   return 1
 }
 
+# read by the ssh wrapper in front of every ssh we, nix, nixos-rebuild and
+# lethe run. keepalives turn a dead connection into a failure instead of a
+# hang, with enough slack to ride out a target restarting tailscaled mid-switch
 ssh_config() {
-  local cfg="$STATE_DIRECTORY/ssh_config"
-  # keepalives turn a dead connection into a failure instead of a hang, with
-  # enough slack to ride out a target restarting tailscaled mid-switch
-  cat >"$cfg" <<EOF
+  cat >"$STATE_DIRECTORY/ssh_config" <<EOF
 Host *
   User isabel
   IdentityFile $SSH_KEY
@@ -48,7 +48,6 @@ Host *
   StrictHostKeyChecking accept-new
   UserKnownHostsFile $STATE_DIRECTORY/known_hosts
 EOF
-  printf '%s' "$cfg"
 }
 
 each_host() {
@@ -69,7 +68,7 @@ on() {
     return
   }
   [[ $elevate == root ]] && set -- run0 "$@"
-  ssh -n -F "$SSH_CONFIG" "$address" "$(printf '%q ' "$@")"
+  ssh -n "$address" "$(printf '%q ' "$@")"
 }
 
 api() {
@@ -123,15 +122,22 @@ build_host() {
 }
 
 # 0 switched, 10 failed before the system profile changed (nothing to roll
-# back), anything else failed after it changed
+# back), anything else failed after it changed. remote hosts already hold
+# their build, which --store-path would try to copy from here, so they
+# switch from the flake instead; the build is a no-op
 switch_host() {
-  local name=$1 address=$2 mode=$3 path=$4 now
+  local name=$1 address=$2 mode=$3 path=$4 sha=$5 now source
   if [[ $DRY_RUN == 1 ]]; then
     echo "would switch $name ($mode) to $path"
     return 0
   fi
+  if [[ $mode == remote ]]; then
+    source=(--flake "github:$REPO/$sha#$name" --build-host "$address")
+  else
+    source=(--store-path "$path" --substitute-on-destination)
+  fi
   PREV=$(on "$address" "$mode" user readlink -f "$SYSTEM") && [[ -n $PREV ]] || return 10
-  rebuild "$address" "$mode" switch --store-path "$path" --substitute-on-destination && return 0
+  rebuild "$address" "$mode" switch "${source[@]}" && return 0
   now=$(on "$address" "$mode" user readlink -f "$SYSTEM") || return 1
   [[ $now == "$PREV" ]] && return 10
   return 1
@@ -144,9 +150,10 @@ healthy() {
   [[ $state == running ]]
 }
 
-# back to the generation switch_host replaced
+# back to the generation switch_host replaced. only reached once the profile
+# moved off PREV, so one generation back is PREV, and nothing needs copying
 rollback() {
-  rebuild "$2" "$3" switch --store-path "$PREV"
+  rebuild "$2" "$3" switch --rollback
 }
 
 # notify the phone through home assistant; retries while hass restarts
@@ -187,7 +194,7 @@ deploy_all() {
   while read -r name address mode <&3; do
     log "deploying $name"
     rc=0
-    switch_host "$name" "$address" "$mode" "${paths[$name]}" || rc=$?
+    switch_host "$name" "$address" "$mode" "${paths[$name]}" "$1" || rc=$?
     if [[ $rc == 0 ]] && { [[ $DRY_RUN == 1 ]] || healthy "$name" "$address" "$mode"; }; then
       DEPLOYED+="$name ✓ "
       [[ $DRY_RUN == 1 ]] || record "$name" "$address" "$mode" || log "lethe record failed for $name"
@@ -218,8 +225,7 @@ main() {
     esac
   done
 
-  SSH_CONFIG=$(ssh_config)
-  export NIX_SSHOPTS="-F $SSH_CONFIG"
+  ssh_config
 
   sha=$(head_sha) || {
     report "Nightly deploy failed" "could not resolve main"

@@ -25,9 +25,15 @@ let
     else
       "${name}=${fleet.tailnetIp}=${if fleet.arch == "x86_64" then "local" else "remote"}";
 
+  # lethe runs plain ssh, so NIX_SSHOPTS alone would miss it
+  ssh = pkgs.writeShellScriptBin "ssh" ''
+    exec ${lib.getExe pkgs.openssh} -F "$STATE_DIRECTORY/ssh_config" "$@"
+  '';
+
   nightly-deploy = pkgs.writeShellApplication {
     name = "nightly-deploy";
     runtimeInputs = [
+      ssh
       pkgs.coreutils
       pkgs.curl
       pkgs.gh
