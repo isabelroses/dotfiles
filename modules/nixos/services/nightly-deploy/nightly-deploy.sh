@@ -3,7 +3,7 @@
 # wrapped by writeShellApplication, which adds the real shebang and strict mode;
 # the one above is only for shellcheck and shfmt.
 #
-# environment: REPO HOSTS SSH_KEY HA_URL HA_NOTIFY HA_TOKEN_FILE
+# environment: REPO HOSTS SSH_KEY GH_TOKEN_FILE HA_URL HA_NOTIFY HA_TOKEN_FILE
 #              LETHE_SERVER LETHE_TOKEN_FILE STATE_DIRECTORY
 # HOSTS is space separated name=address=mode, mode being one of
 #   local   build here, copy, switch over ssh
@@ -73,7 +73,7 @@ on() {
 }
 
 api() {
-  curl -sf --max-time 30 "https://api.github.com/repos/$REPO/$1"
+  GH_TOKEN=$(<"$GH_TOKEN_FILE") gh api "repos/$REPO/$1"
 }
 
 head_sha() {
@@ -103,44 +103,38 @@ ci_green() {
   }
 }
 
-# prints the toplevel store path
-build_host() {
-  local name=$1 address=$2 mode=$3 sha=$4
-  local attr="github:$REPO/$sha#nixosConfigurations.$name.config.system.build.toplevel"
-  if [[ $mode == remote ]]; then
-    nix build --no-link --print-out-paths --eval-store auto --store "ssh-ng://$address" "$attr"
-  else
-    nix build --no-link --print-out-paths "$attr"
-  fi
+# nixos-rebuild with the target flags for a host; this machine needs neither
+# ssh nor elevation since the service already runs as root
+rebuild() {
+  local address=$1 mode=$2
+  shift 2
+  local target=()
+  [[ $mode == self ]] || target=(--target-host "$address" --elevate run0)
+  nixos-rebuild "$@" --no-reexec "${target[@]}"
 }
 
-# run a system's switch-to-configuration. on this machine it goes through
-# systemd-run, so a config that drops or renames our own unit can't kill it
-activate() {
-  local address=$1 mode=$2 path=$3
-  if [[ $mode == self ]]; then
-    on "$address" "$mode" root systemd-run --collect --pipe --quiet --wait \
-      --service-type=exec --unit=nightly-deploy-switch \
-      "$path/bin/switch-to-configuration" switch
-  else
-    on "$address" "$mode" root "$path/bin/switch-to-configuration" switch
-  fi
+# prints the toplevel store path. remote hosts build on themselves, which
+# nixos-rebuild skips copying back since the build and target host match
+build_host() {
+  local name=$1 address=$2 mode=$3 sha=$4 on_target=()
+  [[ $mode == remote ]] && on_target=(--build-host "$address" --target-host "$address")
+  nixos-rebuild build --no-link --no-reexec --flake "github:$REPO/$sha#$name" "${on_target[@]}" |
+    tail -n1
 }
 
 # 0 switched, 10 failed before the system profile changed (nothing to roll
 # back), anything else failed after it changed
 switch_host() {
-  local name=$1 address=$2 mode=$3 path=$4
+  local name=$1 address=$2 mode=$3 path=$4 now
   if [[ $DRY_RUN == 1 ]]; then
     echo "would switch $name ($mode) to $path"
     return 0
   fi
-  if [[ $mode == local ]]; then
-    nix copy --substitute-on-destination --to "ssh-ng://$address" "$path" || return 10
-  fi
   PREV=$(on "$address" "$mode" user readlink -f "$SYSTEM") && [[ -n $PREV ]] || return 10
-  on "$address" "$mode" root nix-env -p "$SYSTEM" --set "$path" || return 10
-  activate "$address" "$mode" "$path" || return 1
+  rebuild "$address" "$mode" switch --store-path "$path" --substitute-on-destination && return 0
+  now=$(on "$address" "$mode" user readlink -f "$SYSTEM") || return 1
+  [[ $now == "$PREV" ]] && return 10
+  return 1
 }
 
 healthy() {
@@ -152,8 +146,7 @@ healthy() {
 
 # back to the generation switch_host replaced
 rollback() {
-  on "$2" "$3" root nix-env -p "$SYSTEM" --set "$PREV" &&
-    activate "$2" "$3" "$PREV"
+  rebuild "$2" "$3" switch --store-path "$PREV"
 }
 
 # notify the phone through home assistant; retries while hass restarts

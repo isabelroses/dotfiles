@@ -48,6 +48,8 @@ in
                   relative = "pkgs/by-name/ni/nixos-rebuild-ng/src";
                   hash = "sha256-JXiP3MqwwL1gyOPs0BefNhWycmg6bukk1sro7XOGgMk=";
                 })
+                # remote flake builds hand `--no-link` to `nix eval`, which rejects it
+                ./nixos-rebuild-ng-remote-flake-no-link.patch
               ];
             })
           );

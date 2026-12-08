@@ -30,10 +30,12 @@ let
     runtimeInputs = [
       pkgs.coreutils
       pkgs.curl
+      pkgs.gh
       pkgs.gnugrep
       pkgs.jq
       pkgs.openssh
       config.nix.package
+      config.system.build.nixos-rebuild
       config.systemd.package
       config.services.lethe-server.package
     ];
@@ -63,45 +65,79 @@ in
         file = "deploy";
         key = "ha-token";
       };
+      nightly-deploy-gh-token = mkSecret {
+        file = "deploy";
+        key = "gh-token";
+      };
     };
 
     environment.systemPackages = [ nightly-deploy ];
 
     systemd = {
-      services.nightly-deploy = {
-        description = "Deploy the fleet from a CI-green main";
-        wants = [ "network-online.target" ];
-        after = [ "network-online.target" ];
+      services = {
+        nightly-deploy = {
+          description = "Deploy the fleet from a CI-green main";
+          wants = [ "network-online.target" ];
+          after = [ "network-online.target" ];
 
-        # it switches this host too, so its own switch must not kill it
-        restartIfChanged = false;
-        stopIfChanged = false;
+          # it switches this host too, so its own switch must not kill it
+          restartIfChanged = false;
+          stopIfChanged = false;
 
-        environment = {
-          REPO = "isabelroses/dotfiles";
-          HOSTS = concatMapStringsSep " " hostEntry cfg.hosts;
-          SSH_KEY = secrets.nightly-deploy-ssh-key.path;
-          HA_URL = "http://127.0.0.1:${toString config.garden.services.home-assistant.port}";
-          HA_NOTIFY = "mobile_app_pixel_7a";
-          HA_TOKEN_FILE = secrets.nightly-deploy-ha-token.path;
-          LETHE_SERVER = "http://127.0.0.1:${toString config.garden.services.lethe.port}";
-          LETHE_TOKEN_FILE = secrets.lethe-token.path;
+          environment = {
+            REPO = "isabelroses/dotfiles";
+            HOSTS = concatMapStringsSep " " hostEntry cfg.hosts;
+            SSH_KEY = secrets.nightly-deploy-ssh-key.path;
+            GH_TOKEN_FILE = secrets.nightly-deploy-gh-token.path;
+            GH_CONFIG_DIR = "/var/lib/nightly-deploy/gh";
+            HA_URL = "http://127.0.0.1:${toString config.garden.services.home-assistant.port}";
+            HA_NOTIFY = "mobile_app_pixel_7a";
+            HA_TOKEN_FILE = secrets.nightly-deploy-ha-token.path;
+            LETHE_SERVER = "http://127.0.0.1:${toString config.garden.services.lethe.port}";
+            LETHE_TOKEN_FILE = secrets.lethe-token.path;
+          };
+
+          serviceConfig = {
+            Type = "oneshot";
+            # a wedged run must not block every later night
+            TimeoutStartSec = "3h";
+            ExecStart = lib.getExe nightly-deploy;
+            StateDirectory = "nightly-deploy";
+          };
         };
 
-        serviceConfig = {
-          Type = "oneshot";
-          # a wedged run must not block every later night
-          TimeoutStartSec = "3h";
-          ExecStart = lib.getExe nightly-deploy;
-          StateDirectory = "nightly-deploy";
+        update-flake-dispatch = {
+          description = "Dispatch the flake.lock update workflow";
+          wants = [ "network-online.target" ];
+          after = [ "network-online.target" ];
+          environment.GH_CONFIG_DIR = "/tmp/gh";
+          script = ''
+            GH_TOKEN=$(< "$CREDENTIALS_DIRECTORY/gh-token") \
+              ${lib.getExe pkgs.gh} workflow run update.yml --repo isabelroses/dotfiles --ref main
+          '';
+          serviceConfig = {
+            Type = "oneshot";
+            DynamicUser = true;
+            LoadCredential = "gh-token:${secrets.nightly-deploy-gh-token.path}";
+          };
         };
       };
 
-      timers.nightly-deploy = {
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-          OnCalendar = "*-*-* 04:00:00 Europe/London";
-          Persistent = false;
+      timers = {
+        nightly-deploy = {
+          wantedBy = [ "timers.target" ];
+          timerConfig = {
+            OnCalendar = "*-*-* 02:00:00 UTC";
+            Persistent = false;
+          };
+        };
+
+        update-flake-dispatch = {
+          wantedBy = [ "timers.target" ];
+          timerConfig = {
+            OnCalendar = "*-*-* 00:45:00 UTC";
+            Persistent = true;
+          };
         };
       };
     };
