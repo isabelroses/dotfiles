@@ -1,5 +1,7 @@
+#!/usr/bin/env bash
 # deploy every host in $HOSTS from a CI-green main, rolling back on failure.
-# wrapped by writeShellApplication, which adds the shebang and strict mode.
+# wrapped by writeShellApplication, which adds the real shebang and strict mode;
+# the one above is only for shellcheck and shfmt.
 #
 # environment: REPO HOSTS SSH_KEY HA_URL HA_NOTIFY HA_TOKEN_FILE
 #              LETHE_SERVER LETHE_TOKEN_FILE STATE_DIRECTORY
@@ -62,7 +64,10 @@ each_host() {
 on() {
   local address=$1 mode=$2 elevate=$3
   shift 3
-  [[ $mode == self ]] && { "$@"; return; }
+  [[ $mode == self ]] && {
+    "$@"
+    return
+  }
   [[ $elevate == root ]] && set -- run0 "$@"
   ssh -n -F "$SSH_CONFIG" "$address" "$(printf '%q ' "$@")"
 }
@@ -211,16 +216,22 @@ main() {
   declare -gA paths=()
   for arg in "$@"; do
     case $arg in
-      --dry-run) DRY_RUN=1 ;;
-      --force) FORCE=1 ;;
-      *) log "unknown argument: $arg"; exit 2 ;;
+    --dry-run) DRY_RUN=1 ;;
+    --force) FORCE=1 ;;
+    *)
+      log "unknown argument: $arg"
+      exit 2
+      ;;
     esac
   done
 
   SSH_CONFIG=$(ssh_config)
   export NIX_SSHOPTS="-F $SSH_CONFIG"
 
-  sha=$(head_sha) || { report "Nightly deploy failed" "could not resolve main"; exit 1; }
+  sha=$(head_sha) || {
+    report "Nightly deploy failed" "could not resolve main"
+    exit 1
+  }
   short=${sha:0:8}
   last=$(cat "$STATE_DIRECTORY/last-sha" 2>/dev/null || true)
   if [[ $sha == "$last" && $FORCE == 0 ]]; then
