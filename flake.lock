@@ -62,11 +62,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796813755,
-        "narHash": "sha256-dhKeUBLCWU79kMVx21kktC4Q3lXoGmdxbBJWLldnVts=",
+        "lastModified": 1796853737,
+        "narHash": "sha256-slSEOLk1HBhvBq8hw/JbsLz+5DERvmBfMGrptjYo8eI=",
         "owner": "extersia-org",
         "repo": "pkgs",
-        "rev": "2c047f5bee9065cc47467d14e69c6325e85760d5",
+        "rev": "16a71670360e464ee9fb8919f7763d638b92883d",
         "type": "github"
       },
       "original": {
