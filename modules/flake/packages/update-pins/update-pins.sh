@@ -171,9 +171,9 @@ update_raycast() {
   # fetcher and harvests the hash for us
   hash=$(nurl -H -f fetchFromGitHub -a sparseCheckout "[\"/extensions/$ext\"]" \
     "https://github.com/raycast/extensions" "$rev") || {
-    echo "raycast: nurl failed for ${rev:0:12}" >&2
-    return 1
-  }
+      echo "raycast: nurl failed for ${rev:0:12}" >&2
+      return 1
+    }
   is_sri "$hash" || {
     echo "raycast: unexpected hash '$hash'" >&2
     return 1
@@ -181,9 +181,9 @@ update_raycast() {
 
   src=$(nix build --impure --no-link --print-out-paths \
     --expr "$(raycast_fetch_expr "$rev" "$ext" "$hash")") || {
-    echo "raycast: fetch with the harvested hash failed" >&2
-    return 1
-  }
+      echo "raycast: fetch with the harvested hash failed" >&2
+      return 1
+    }
   npm=$(prefetch-npm-deps "$src/extensions/$ext/package-lock.json") || {
     echo "raycast/$ext: prefetch-npm-deps failed" >&2
     return 1
