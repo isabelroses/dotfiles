@@ -42,11 +42,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796818278,
-        "narHash": "sha256-UDbZeGnNNjHPmTHEBTT4+g99kAHvrhlDXXa0uiOWQ3w=",
+        "lastModified": 1796864769,
+        "narHash": "sha256-XcOK2DSuA0mAGNEpVyW9cffzc0SqEN7YtWn+FU0zV3A=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "e87288a41938a084dc87b761627fcff734fe8eb1",
+        "rev": "6aeca6d08f214472307be8f701f398307e2d0567",
         "type": "github"
       },
       "original": {
@@ -62,11 +62,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796853737,
-        "narHash": "sha256-slSEOLk1HBhvBq8hw/JbsLz+5DERvmBfMGrptjYo8eI=",
+        "lastModified": 1796903818,
+        "narHash": "sha256-ANbQ6Tw5GGOFBlhUQMnx+xpKA3U7pD3cglS9Dv8rpYc=",
         "owner": "extersia-org",
         "repo": "pkgs",
-        "rev": "16a71670360e464ee9fb8919f7763d638b92883d",
+        "rev": "c360af1f29a64806700efd4951a5494a190b9977",
         "type": "github"
       },
       "original": {
@@ -141,11 +141,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796806795,
-        "narHash": "sha256-kbIb+NFB5/SrTSUtVW2v/SivbFUw98d64asBTs8r8tw=",
+        "lastModified": 1796905775,
+        "narHash": "sha256-Sf5CKmFOvnaxYmVFX9mrvKcX9zk2U7//J2KuHOshn+k=",
         "owner": "isabelroses",
         "repo": "izlix",
-        "rev": "6443f701af94bdd9574f07362f00aab4d88330be",
+        "rev": "a46a6eff9c27abf77e36e983066e91d30d28672b",
         "type": "github"
       },
       "original": {
