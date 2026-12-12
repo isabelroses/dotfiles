@@ -62,11 +62,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796903818,
-        "narHash": "sha256-ANbQ6Tw5GGOFBlhUQMnx+xpKA3U7pD3cglS9Dv8rpYc=",
+        "lastModified": 1796992346,
+        "narHash": "sha256-WScAkY3msUBZ4b8Ai9Rn3NxXs+4MldIkop1nXrXW3fc=",
         "owner": "extersia-org",
         "repo": "pkgs",
-        "rev": "c360af1f29a64806700efd4951a5494a190b9977",
+        "rev": "5b44e302e566cc373ebd6044e802ad3c6ff0950c",
         "type": "github"
       },
       "original": {
@@ -141,11 +141,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796905775,
-        "narHash": "sha256-Sf5CKmFOvnaxYmVFX9mrvKcX9zk2U7//J2KuHOshn+k=",
+        "lastModified": 1796994633,
+        "narHash": "sha256-gYwqCoP9MAB3wWMdssrA8gB6+1oqwBGQbc50xemImf8=",
         "owner": "isabelroses",
         "repo": "izlix",
-        "rev": "a46a6eff9c27abf77e36e983066e91d30d28672b",
+        "rev": "10bf46a3d507731e6a591cf024cedd35ceb23b26",
         "type": "github"
       },
       "original": {
@@ -200,11 +200,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796739320,
-        "narHash": "sha256-/x8d4PRON8Hla+QqnVZEWD9ltn1/F8QF506et/fsdSc=",
-        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
+        "lastModified": 1796878850,
+        "narHash": "sha256-qDlAwzbyYrbYm/PIKYPlpLKOV+fi2da5fuK0QT/69SM=",
+        "rev": "aa994752b26810444f71141fd14eb427c0748824",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1138872.9215894a320d/nixexprs.tar.zst?lastModified=1796739320&rev=9215894a320ddc5c43b6bae70a5aee66b7fe061a"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1139721.aa994752b268/nixexprs.tar.zst?lastModified=1796878850&rev=aa994752b26810444f71141fd14eb427c0748824"
       },
       "original": {
         "type": "tarball",
@@ -258,11 +258,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796295246,
-        "narHash": "sha256-a791c+vqAYtTuo4Vlqun3Up/wya7S6bu1fm67fH19Oc=",
+        "lastModified": 1797001135,
+        "narHash": "sha256-a5H3wTI30KB2rQYln7TZCPWnZExuEWrzZ3baoytIfZU=",
         "owner": "simple-nixos-mailserver",
         "repo": "nixos-mailserver",
-        "rev": "2b861e9647772607810df270d7a69de448b2a8de",
+        "rev": "70afc8b5550692d1f6a6a9486fb9b729afc7134c",
         "type": "gitlab"
       },
       "original": {
