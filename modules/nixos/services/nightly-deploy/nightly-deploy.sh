@@ -113,12 +113,17 @@ rebuild() {
 }
 
 # prints the toplevel store path. remote hosts build on themselves, which
-# nixos-rebuild skips copying back since the build and target host match
+# nixos-rebuild skips copying back since the build and target host match.
+# no --no-link: remote flake builds hand it to `nix eval`, which rejects it, so
+# build from a scratch dir instead and drop the ./result it leaves behind
 build_host() {
-  local name=$1 address=$2 mode=$3 sha=$4 on_target=()
+  local name=$1 address=$2 mode=$3 sha=$4 on_target=() scratch status=0
   [[ $mode == remote ]] && on_target=(--build-host "$address" --target-host "$address")
-  nixos-rebuild build --no-link --no-reexec --flake "github:$REPO/$sha#$name" "${on_target[@]}" |
-    tail -n1
+  scratch=$(mktemp -d)
+  (cd "$scratch" && nixos-rebuild build --no-reexec --flake "github:$REPO/$sha#$name" "${on_target[@]}") |
+    tail -n1 || status=$?
+  rm -rf "$scratch"
+  return "$status"
 }
 
 # 0 switched, 10 failed before the system profile changed (nothing to roll
