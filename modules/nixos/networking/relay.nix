@@ -29,6 +29,7 @@ let
         in
         {
           inherit host name;
+          inherit (fleet) tailnetIp;
           enable = set.enable or false;
           port = defaultTo defaults.port (set.port or null);
           domain = defaultTo defaults.domain (set.domain or null);
@@ -51,8 +52,9 @@ let
       '';
 
       locations."/" = {
-        # the fleet name is the host's tailscale name
-        proxyPass = "http://${service.host}:${toString service.port}";
+        # the tailnet ip, not the name: nginx resolves names only at startup,
+        # so a magicdns lookup would go stale (gixy's stale_dns_cache)
+        proxyPass = "http://${service.tailnetIp}:${toString service.port}";
         proxyWebsockets = true;
       };
     };
