@@ -133,7 +133,7 @@ in
         nightly-deploy = {
           wantedBy = [ "timers.target" ];
           timerConfig = {
-            OnCalendar = "*-*-* 02:00:00 UTC";
+            OnCalendar = "*-*-* 04:30:00 UTC";
             Persistent = false;
           };
         };
@@ -141,7 +141,7 @@ in
         update-flake-dispatch = {
           wantedBy = [ "timers.target" ];
           timerConfig = {
-            OnCalendar = "*-*-* 00:45:00 UTC";
+            OnCalendar = "*-*-* 03:17:00 UTC";
             Persistent = true;
           };
         };
