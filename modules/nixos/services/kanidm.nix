@@ -100,6 +100,13 @@ in
         group = "kanidm";
         mode = "440";
       };
+      kanidm-oauth2-scry = mkSecret {
+        file = "kanidm";
+        key = "oauth2-scry";
+        owner = "kanidm";
+        group = "kanidm";
+        mode = "440";
+      };
     };
 
     services = {
@@ -144,6 +151,7 @@ in
               "jellyfin.admins"
               "grafana.access"
               "grafana.admins"
+              "scry.access"
             ];
           };
 
@@ -167,6 +175,8 @@ in
 
             "grafana.access" = { };
             "grafana.admins" = { };
+
+            "scry.access" = { };
           };
 
           systems.oauth2 = {
@@ -343,6 +353,20 @@ in
                 joinType = "array";
                 valuesByGroup."grafana.admins" = [ "Admin" ];
               };
+            };
+
+            # oauth2-proxy on amity
+            scry = {
+              displayName = "scry";
+              originUrl = "https://scry.${rdomain}/oauth2/callback";
+              originLanding = "https://scry.${rdomain}/";
+              basicSecretFile = config.sops.secrets.kanidm-oauth2-scry.path;
+              preferShortUsername = true;
+              scopeMaps."scry.access" = [
+                "openid"
+                "email"
+                "profile"
+              ];
             };
           };
         };

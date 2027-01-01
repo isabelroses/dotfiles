@@ -50,6 +50,7 @@ cobalt.enable = true
 fluent-bit.enable = true
 linkwarden.enable = true
 pufferpanel.enable = true
+scry.enable = true
 umami.enable = true
 
 [freyja]
