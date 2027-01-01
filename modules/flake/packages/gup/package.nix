@@ -2,7 +2,6 @@
   lib,
   python3Packages,
   gallery-dl,
-  yt-dlp,
   ffmpeg,
   mkvtoolnix-cli,
 }:
@@ -24,13 +23,7 @@ python3Packages.buildPythonApplication {
 
   # gallery-dl brings the yt-dlp its ytdl extractor imports
   dependencies = [
-    (python3Packages.toPythonModule (
-      (gallery-dl.override { inherit yt-dlp; }).overrideAttrs (_: {
-        patches = [
-          ./fix-twt.patch
-        ];
-      })
-    ))
+    (python3Packages.toPythonModule gallery-dl)
     python3Packages.httpx
   ];
 

@@ -11,6 +11,9 @@ removeAttrs (pkgs.lib.customisation.makeScope pkgs.newScope (self: {
 
   fleetdoc = self.callPackage ./docs/fleet.nix { };
 
+  # nixpkgs' own would bring its own yt-dlp
+  gallery-dl = pkgs.gallery-dl.override { inherit (self) yt-dlp; };
+
   gup = self.callPackage ./gup/package.nix { };
 
   izshell = self.callPackage ./izshell/package.nix { };
