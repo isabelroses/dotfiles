@@ -41,6 +41,8 @@ in
         Type = "simple";
         ExecStart = "${t3code-wrapped} serve --lan";
         Restart = "on-failure";
+        # t3 exits 130 when stopped by SIGTERM; treat that as a clean stop
+        SuccessExitStatus = 130;
       };
 
       Install.WantedBy = [ "default.target" ];
