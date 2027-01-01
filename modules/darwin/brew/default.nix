@@ -18,8 +18,8 @@
       package = pkgs.fetchFromGitHub {
         owner = "homebrew";
         repo = "brew";
-        tag = "7.0.21";
-        hash = "sha256-dMN1TA+ewnIgZIpGCvJv6VKfwwsJTmnCw5gsOpn8XTM=";
+        tag = "7.0.25";
+        hash = "sha256-xsHLv6JV0Mj26LeMVgi2kzoxlxPwaamqQnDtP1d25fA=";
       };
 
       # I want to force us to only use declarative taps
@@ -36,14 +36,14 @@
         "homebrew/homebrew-core" = pkgs.fetchFromGitHub {
           owner = "homebrew";
           repo = "homebrew-core";
-          rev = "f6c2c72da15d7b2cf7b18276166ed6b1be5cfd7a";
-          hash = "sha256-aoX+zPhEhFrxbZqP9IOnD338F6o8YdqwDDTOpssuq58=";
+          rev = "2af61ce29eed637336e6edde8755178a37dd2d70";
+          hash = "sha256-WbUmxjCUYgMrI9AqNiJCQ7D3A8DYFctHQIoCNQYjgCU=";
         };
         "homebrew/homebrew-cask" = pkgs.fetchFromGitHub {
           owner = "homebrew";
           repo = "homebrew-cask";
-          rev = "9edb4cf9a86f88e971ced0fa7b9ed1a5a56e3b25";
-          hash = "sha256-DK+kiPxBML6am2mGv7m+t9Ug+lYw+MrVbBFSPjYGXNM=";
+          rev = "4eebadf55d89da3316b7e4aa4db168fd18c27692";
+          hash = "sha256-JbCxtPrtiqV6SwbG2+WTjluoVjSxsCwTxzVDrhtpV60=";
         };
       };
     };
